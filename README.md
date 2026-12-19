@@ -5,7 +5,7 @@ Global Music Initiative website
 - index.html home · how.html how it works · makoa.html founder portfolio
 - join.html student application with financial need · mentor.html mentor interest · apply.html 2027 Nepal cohort
 - nepal.html Nepal project and archive explorer · team.html team and governance · partners.html partners and investors
-- login.html, student.html, admin.html portal demos with sample data (portal.js)
+- login.html, student.html, hub.html, admin.html portal demos with sample data (portal.js). hub.html is for hub leaders and partners
 - plan.html and vanderbilt.html now redirect to partners.html and team.html
 
 Styles are styles.css, ai.css and v2.css. Forms send through formsubmit.co to info@globalmusicinitiative.org.

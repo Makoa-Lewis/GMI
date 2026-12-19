@@ -50,8 +50,14 @@
       pending.setAttribute("aria-busy", "true");
       try {
         if (!window.GMI_AI) throw new Error("not ready");
-        var res = await window.GMI_AI.queryCustomAIModel(q, { task: "coach", instrument: "snare drum" });
+        var res = await window.GMI_AI.queryCustomAIModel(q, form.getAttribute("data-task") === "hub" ? { task: "hub" } : { task: "coach", instrument: "snare drum" });
         pending.textContent = res.text || "I don't have an answer for that yet. Try asking your mentor.";
+        if (res.links && res.links.length) {
+          var l = document.createElement("div");
+          l.className = "msg-src";
+          l.textContent = "See " + res.links.map(function (c) { return c.label; }).join(", ");
+          log.appendChild(l);
+        }
         if (res.citations && res.citations.length) {
           var s = document.createElement("div");
           s.className = "msg-src";
@@ -91,6 +97,27 @@
       var list = document.getElementById("log-list");
       list.insertBefore(li, list.firstChild);
       what.value = "";
+    });
+  }
+
+  /* sign-in sheet (hub portal) */
+  var sf = document.getElementById("sign-form");
+  if (sf) {
+    sf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nm = document.getElementById("sign-name"), role = document.getElementById("sign-role").value;
+      var n = nm.value.trim();
+      if (!n) { nm.focus(); return; }
+      var li = document.createElement("li");
+      var left = document.createElement("div");
+      var t = document.createElement("div"); t.className = "t"; t.textContent = n;
+      var s = document.createElement("div"); s.className = "s"; s.textContent = "Signed in today";
+      left.appendChild(t); left.appendChild(s);
+      var pill = document.createElement("span"); pill.className = "pill " + (role === "Participant" ? "g" : "n"); pill.textContent = role;
+      li.appendChild(left); li.appendChild(pill);
+      var list = document.getElementById("sign-list");
+      list.insertBefore(li, list.firstChild);
+      nm.value = "";
     });
   }
 
