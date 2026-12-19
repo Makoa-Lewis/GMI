@@ -114,6 +114,7 @@
     if (p.task === "mentorship-roadmap") out = mockMentorship(p);
     else if (p.task === "archive-qa") out = mockArchive(prompt);
     else if (p.task === "coach") out = mockCoach(prompt);
+    else if (p.task === "hub") out = mockHub(prompt);
     else out = mockAssistant(prompt, p.audience);
     out = normalizeResponse(out);
     out.meta = { source: "mock", reason: info && info.reason };
@@ -236,13 +237,36 @@
     };
   }
 
+  function mockHub(q) {
+    var guide = [{ label: "GMI Hub Starter Guide", href: "network.html#hub" }];
+    if (has(q, ["safe", "rule", "minor", "permission", "background"])) return {
+      text: "Every hub follows the same safety rules.\n\n1. Two screened adults present or in view with minors\n2. No closed doors, in person or online\n3. Screening and training before anyone works with minors\n4. Written parent permission, including photos and video\n5. No one drives a minor alone\n\nAnyone can report a concern straight to your adviser, your host institution or GMI. Tell GMI about any incident within 24 hours.",
+      links: guide
+    };
+    if (has(q, ["count", "participant", "report", "number"])) return {
+      text: "A participant is anyone who comes to at least 4 sessions or events in a year. Count each person once. Concert audiences are counted separately.\n\nKeep a sign-in sheet at every session, and report real numbers, even small ones. Your yearly report is due each spring.",
+      links: guide
+    };
+    if (has(q, ["start", "program", "new", "first"])) return {
+      text: "Start with one program and run it on a steady schedule, weekly at minimum. Group music-making comes first, and pair experienced members with newer ones so everyone is on the way to teaching.\n\nEnd the term with a sharing concert for families and neighbors. Keep it free or low cost so money never keeps anyone out.",
+      links: guide
+    };
+    if (has(q, ["money", "fund", "raise", "budget"])) return {
+      text: "Your hub keeps the money it raises for its own programs. Keep every receipt and follow your host institution's money rules. For anything bigger, email info@globalmusicinitiative.org and a person from GMI will help."
+    };
+    return {
+      text: "Good question. In the full version I'll answer from the Hub Starter Guide and notes from other hubs. For this preview, try asking about starting a program, safety rules or counting participants. For anything else, email info@globalmusicinitiative.org.",
+      links: guide
+    };
+  }
+
   function mockAssistant(q, audience) {
     if (has(q, ["hulili", "name", "who are you", "what are you"])) return {
       text: "I'm Hulili, GMI's AI assistant. In Hawaiian, hulili can mean a bridge or ladder across a gully, a way across a gap. That's what GMI hopes to be for students who don't have access to music teachers or opportunities.\n\nI'm a preview right now, so my answers come from GMI's website."
     };
     if (audience === "board" || has(q, ["board", "governance", "nonprofit", "501", "metric", "impact", "expansion", "chapter"])) {
       if (has(q, ["chapter", "expansion", "grow", "metric"])) return {
-        text: "GMI is starting small on purpose. The Vanderbilt chapter comes first, with a pilot group of students and volunteer mentors, so we can learn what works before adding chapters at other universities.\n\nImpact will be shared publicly as programs launch, focused on outcomes like students served, practice and goals reached, rather than reach alone.",
+        text: "GMI is starting small on purpose. The Vanderbilt Chapter is the first hub, so we can learn what works before more hubs and partners join.\n\nImpact will be shared publicly as programs launch, focused on outcomes like students served, practice and goals reached, rather than reach alone.",
         links: [{ label: "See GMI's goals for the next 12 months", href: "partners.html" }]
       };
       if (has(q, ["impact", "measure"])) return {
@@ -250,7 +274,7 @@
         links: [{ label: "For partners and investors", href: "partners.html" }]
       };
       return {
-        text: "GMI is preparing to incorporate as an independent nonprofit with a founding board that brings legal, financial and fundraising strength. Student chapters, starting at Vanderbilt, are student-run and affiliated with the organization.\n\nIf you're interested in serving, GMI would love to talk.",
+        text: "GMI works as a system, not a bureaucracy. Local hubs run their own programs, starting with the Vanderbilt Chapter, and partner nonprofits share the mission while staying independent. GMI's founder leads with a few trusted advisors, and GMI plans to use a fiscal sponsor before becoming its own nonprofit with a board.\n\nIf you'd like to help, GMI would love to talk.",
         links: [{ label: "Contact GMI about the board", href: "index.html?topic=Joining%20the%20board#contact" }, { label: "Meet the team", href: "team.html" }]
       };
     }

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hub portal demo · GMI</title>
+<meta name="description" content="A demo of the GMI hub and partner portal.">
+<meta property="og:title" content="Hub portal demo · GMI">
+<meta property="og:description" content="A demo of the GMI hub and partner portal.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://globalmusicinitiative.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Global Music Initiative">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B3C5D">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=202611011300">
+<link rel="stylesheet" href="ai.css?v=202611011300">
+<link rel="stylesheet" href="v2.css?v=202611011300">
+</head>
+<body>
+<div data-no-hulili-drawer hidden></div>
+<header class="portal-bar">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Global Music Initiative home"><svg viewBox="-2 -2 176 106" aria-hidden="true" focusable="false"><g fill="none" stroke-width="9" stroke-linecap="round"><path d="M7.82 28.36V73.64" stroke="#5FB062"/><path d="M23.45 12.58V89.42" stroke="#5FB062"/><path d="M39.09 5.91V96.09" stroke="#5FB062"/><path d="M54.73 4.64V97.36" stroke="#5FB062"/><path d="M70.36 8.32V93.68" stroke="#F2C230"/><path d="M86.00 18.41V83.59" stroke="#F2C230"/><path d="M101.64 8.32V93.68" stroke="#F2C230"/><path d="M117.27 4.64V97.36" stroke="#4FA3DB"/><path d="M132.91 5.91V96.09" stroke="#4FA3DB"/><path d="M148.55 12.58V89.42" stroke="#4FA3DB"/><path d="M164.18 28.36V73.64" stroke="#4FA3DB"/></g></svg><span>GMI</span></a>
+    <span class="portal-tag">Hub</span>
+    <div class="who"><span>Sample hub leader · Sample Hub</span><a class="out" href="login.html">Exit demo</a></div>
+  </div>
+</header>
+<p class="demo-strip">You're viewing a demo. Every name and number here is sample data.</p>
+
+<main class="wrap portal" data-portal>
+  <nav class="portal-nav" role="tablist" aria-label="Hub portal">
+    <button type="button" role="tab" id="t-home" aria-controls="p-home" aria-selected="true">Home</button>
+    <button type="button" role="tab" id="t-sign" aria-controls="p-sign" aria-selected="false">Sign-in sheet</button>
+    <button type="button" role="tab" id="t-people" aria-controls="p-people" aria-selected="false">People</button>
+    <button type="button" role="tab" id="t-safe" aria-controls="p-safe" aria-selected="false">Safety</button>
+    <button type="button" role="tab" id="t-report" aria-controls="p-report" aria-selected="false">Yearly report</button>
+    <button type="button" role="tab" id="t-net" aria-controls="p-net" aria-selected="false">Network</button>
+    <button type="button" role="tab" id="t-ask" aria-controls="p-ask" aria-selected="false">Ask Hulili</button>
+  </nav>
+
+  <div class="portal-main">
+    <section id="p-home" role="tabpanel" aria-labelledby="t-home">
+      <div style="margin-bottom:20px"><h1>Aloha, Sample Hub</h1><p class="sub">Your hub's programs, people and next steps in one place.</p></div>
+      <div class="stat-tiles">
+        <div><span>Participants this year</span><strong>14</strong></div>
+        <div><span>Sessions held</span><strong>11</strong></div>
+        <div><span>Mentors cleared</span><strong>4 of 5</strong></div>
+        <div><span>Next hub call</span><strong>Jan 8</strong></div>
+      </div>
+      <div class="prow" style="margin-top:20px">
+        <div class="pcard">
+          <h2>Our programs</h2>
+          <ul class="list">
+            <li><div><div class="t">Group drumming circle</div><div class="s">Tuesdays 4 to 5 PM · Community center room B</div></div><span class="pill g">Weekly</span></li>
+            <li><div><div class="t">Student mentoring</div><div class="s">Online check-ins, twice a month</div></div><span class="pill g">Running</span></li>
+            <li><div><div class="t">Spring sharing concert</div><div class="s">End of term · families and neighbors invited</div></div><span class="pill y">Planning</span></li>
+          </ul>
+        </div>
+        <div class="pcard">
+          <h2>To do</h2>
+          <ul class="list">
+            <li><div><div class="t">Finish background check for one mentor</div><div class="s">No one works with minors until it's done</div></div><span class="pill y">Open</span></li>
+            <li><div><div class="t">Collect 2 parent permission forms</div><div class="s">Including photo and video permission</div></div><span class="pill y">Open</span></li>
+            <li><div><div class="t">Yearly report due</div><div class="s">Each spring</div></div><span class="pill n">Later</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="p-sign" role="tabpanel" aria-labelledby="t-sign" hidden>
+      <div style="margin-bottom:20px"><h1>Sign-in sheet</h1><p class="sub">Sign in everyone at every session. GMI counts a participant as anyone who comes to at least 4 sessions in a year. Concert audiences are counted separately.</p></div>
+      <div class="pcard">
+        <h2>Today · Group drumming circle</h2>
+        <form id="sign-form" class="ai-form" style="flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-bottom:8px">
+          <div class="field" style="flex:2 1 220px"><label for="sign-name">Name</label><input id="sign-name" autocomplete="off"></div>
+          <div class="field" style="flex:1 1 160px"><label for="sign-role">Role</label><select id="sign-role"><option>Participant</option><option>Mentor</option><option>Volunteer</option></select></div>
+          <button class="btn sm" type="submit">Sign in</button>
+        </form>
+        <ul class="list" id="sign-list">
+          <li><div><div class="t">Sample participant A</div><div class="s">Session 6 this year</div></div><span class="pill g">Participant</span></li>
+          <li><div><div class="t">Sample participant B</div><div class="s">Session 3 this year · counts after 1 more</div></div><span class="pill y">Participant</span></li>
+          <li><div><div class="t">Sample mentor A</div><div class="s">Cleared and trained</div></div><span class="pill n">Mentor</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="p-people" role="tabpanel" aria-labelledby="t-people" hidden>
+      <div style="margin-bottom:20px"><h1>People</h1><p class="sub">Your core team, mentors and participants. Mentors aren't matched until screening and training are complete.</p></div>
+      <div class="table-box">
+        <table>
+          <thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Background check</th><th scope="col">Training</th><th scope="col">Parent permission</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Sample leader</strong></td><td>Hub leader</td><td><span class="pill g">Cleared</span></td><td><span class="pill g">Complete</span></td><td>Not needed</td></tr>
+            <tr><td><strong>Sample mentor A</strong></td><td>Mentor</td><td><span class="pill g">Cleared</span></td><td><span class="pill g">Complete</span></td><td>Not needed</td></tr>
+            <tr><td><strong>Sample mentor B</strong></td><td>Mentor</td><td><span class="pill y">In progress</span></td><td><span class="pill n">Not started</span></td><td>Not needed</td></tr>
+            <tr><td><strong>Sample participant A</strong></td><td>Participant, age 13</td><td>Not needed</td><td>Not needed</td><td><span class="pill g">On file</span></td></tr>
+            <tr><td><strong>Sample participant B</strong></td><td>Participant, age 11</td><td>Not needed</td><td>Not needed</td><td><span class="pill y">Pending</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="p-safe" role="tabpanel" aria-labelledby="t-safe" hidden>
+      <div style="margin-bottom:20px"><h1>Safety</h1><p class="sub">Every GMI hub follows these rules. They are not optional.</p></div>
+      <div class="prow">
+        <div class="pcard grow">
+          <h2>Before every session with minors</h2>
+          <div class="checks" style="display:flex;flex-direction:column;gap:10px">
+            <label><input type="checkbox"> Two screened adults are present or in view</label>
+            <label><input type="checkbox"> No closed doors, in person or online</label>
+            <label><input type="checkbox"> Everyone working with minors has finished screening and training</label>
+            <label><input type="checkbox"> Written parent permission on file for every minor, including photos and video</label>
+            <label><input type="checkbox"> No one drives a minor alone</label>
+          </div>
+        </div>
+        <div class="pcard">
+          <h2>Report a concern</h2>
+          <p class="s" style="margin-bottom:12px">Anyone can report straight to the hub's adviser, the host institution or GMI, without going through hub leaders. No one is punished for reporting in good faith. Tell GMI about any incident within 24 hours.</p>
+          <button class="btn sm" type="button">Report to GMI (demo)</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="p-report" role="tabpanel" aria-labelledby="t-report" hidden>
+      <div style="margin-bottom:20px"><h1>Yearly report</h1><p class="sub">Due each spring. Real numbers, even small ones. Never round up.</p></div>
+      <div class="pcard">
+        <ul class="list">
+          <li><div><div class="t">Programs run</div><div class="s">Filled in from your programs</div></div><strong>3</strong></li>
+          <li><div><div class="t">Participants (4+ sessions)</div><div class="s">Counted from the sign-in sheet</div></div><strong>14</strong></li>
+          <li><div><div class="t">Mentors and volunteers</div><div class="s">From People</div></div><strong>6</strong></li>
+          <li><div><div class="t">Concert audience</div><div class="s">Counted separately</div></div><strong>60</strong></li>
+          <li><div><div class="t">Money raised and spent</div><div class="s">Keep every receipt</div></div><span class="pill y">To fill in</span></li>
+          <li><div><div class="t">One story and one lesson learned</div><div class="s">A few sentences each</div></div><span class="pill y">To fill in</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="p-net" role="tabpanel" aria-labelledby="t-net" hidden>
+      <div style="margin-bottom:20px"><h1>Network</h1><p class="sub">Hubs and partners stay connected through a monthly call, a shared folder and flagship projects.</p></div>
+      <div class="prow">
+        <div class="pcard">
+          <h2>Monthly hub and partner call</h2>
+          <ul class="list">
+            <li><div><div class="t">Next call</div><div class="s">Share one win, one problem and one idea</div></div><span class="pill y">Upcoming</span></li>
+            <li><div><div class="t">Last call notes</div><div class="s">Ideas for spring concerts</div></div><span class="pill g">Posted</span></li>
+          </ul>
+        </div>
+        <div class="pcard">
+          <h2>Shared folder</h2>
+          <ul class="list">
+            <li><div><div class="t">Hub Starter Guide</div><div class="s">How to run a program, safety rules, counting</div></div><span class="pill g">Guide</span></li>
+            <li><div><div class="t">Group lesson ideas</div><div class="s">Shared by other hubs</div></div><span class="pill n">Ideas</span></li>
+            <li><div><div class="t">Sign-in sheet template</div><div class="s">Printable</div></div><span class="pill n">Template</span></li>
+          </ul>
+        </div>
+        <div class="pcard">
+          <h2>Flagship projects</h2>
+          <ul class="list">
+            <li><div><div class="t">Nepal Sarangi project</div><div class="s">Recruit students, host screenings, raise funds</div></div><a class="btn ghost sm" href="nepal.html">Learn more</a></li>
+            <li><div><div class="t">Music swap</div><div class="s">Pair your students with a hub or partner abroad to trade songs</div></div><span class="pill n">Coming later</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="p-ask" role="tabpanel" aria-labelledby="t-ask" hidden>
+      <div style="margin-bottom:20px"><h1>Ask Hulili</h1><p class="sub">Hulili helps hub leaders with the starter guide: programs, safety and counting.</p></div>
+      <div class="pcard chat">
+        <div class="chat-log" id="coach-log" role="log" aria-live="polite" aria-label="Conversation with Hulili">
+          <div class="msg bot">Aloha! I'm Hulili. Ask me anything about running your hub. If something needs a real person, I'll connect you with GMI.</div>
+        </div>
+        <div class="ai-quick" id="coach-quick" aria-label="Suggested questions">
+          <button type="button">How do I start a new program?</button>
+          <button type="button">What are the safety rules?</button>
+          <button type="button">How do I count participants?</button>
+        </div>
+        <form id="coach-form" data-task="hub">
+          <label for="coach-input" class="sr-only">Message Hulili</label>
+          <input id="coach-input" type="text" maxlength="500" autocomplete="off" placeholder="Ask about programs, safety or your yearly report">
+          <button class="btn sm" type="submit">Send</button>
+        </form>
+      </div>
+      <p class="ai-note">Preview with sample answers. Hulili isn't live yet.</p>
+    </section>
+  </div>
+</main>
+<script src="portal.js?v=202611011300" defer></script>
+
+<script src="script.js?v=202611011300"></script>
+<script src="ai.js?v=202611011300" defer></script>
+</body>
+</html>

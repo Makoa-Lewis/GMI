@@ -40,6 +40,7 @@
 <main class="wrap portal" data-portal>
   <nav class="portal-nav" role="tablist" aria-label="Admin portal">
     <button type="button" role="tab" id="t-over" aria-controls="p-over" aria-selected="true">Overview</button>
+    <button type="button" role="tab" id="t-hubs" aria-controls="p-hubs" aria-selected="false">Hubs and partners</button>
     <button type="button" role="tab" id="t-apps" aria-controls="p-apps" aria-selected="false">Applications</button>
     <button type="button" role="tab" id="t-students" aria-controls="p-students" aria-selected="false">Students</button>
     <button type="button" role="tab" id="t-mentors" aria-controls="p-mentors" aria-selected="false">Mentors</button>
@@ -49,8 +50,10 @@
 
   <div class="portal-main">
     <section id="p-over" role="tabpanel" aria-labelledby="t-over">
-      <div style="margin-bottom:20px"><h1>Overview</h1><p class="sub">How students, mentors and Hulili are doing this week.</p></div>
+      <div style="margin-bottom:20px"><h1>Overview</h1><p class="sub">How hubs, students, mentors and Hulili are doing this week.</p></div>
       <div class="stat-tiles">
+        <div><span>Hubs</span><strong>3</strong></div>
+        <div><span>Partners</span><strong>2</strong></div>
         <div><span>Active students</span><strong>18</strong></div>
         <div><span>Active mentors</span><strong>7</strong></div>
         <div><span>New applications</span><strong>5</strong></div>
@@ -73,6 +76,38 @@
             <li>What should I play for an audition?</li>
             <li>How do I read rhythms with dotted notes?</li>
           </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="p-hubs" role="tabpanel" aria-labelledby="t-hubs" hidden>
+      <div style="margin-bottom:20px"><h1>Hubs and partners</h1><p class="sub">Hubs run their own programs. Partners stay independent. GMI keeps everyone connected and safe.</p></div>
+      <div class="table-box">
+        <table>
+          <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Programs</th><th scope="col">Participants (4+ sessions)</th><th scope="col">Safety</th><th scope="col">Yearly report</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Sample Hub A</strong></td><td>Hub</td><td>3</td><td>14</td><td><span class="pill g">All cleared</span></td><td><span class="pill g">Received</span></td></tr>
+            <tr><td><strong>Sample Hub B</strong></td><td>Hub</td><td>1</td><td>6</td><td><span class="pill y">1 check pending</span></td><td><span class="pill y">Due in spring</span></td></tr>
+            <tr><td><strong>Sample Hub C</strong></td><td>Hub, new</td><td>1</td><td>Starting</td><td><span class="pill y">Training</span></td><td><span class="pill n">Not yet</span></td></tr>
+            <tr><td><strong>Sample Partner A</strong></td><td>Partner</td><td>Self-run</td><td>Not reported</td><td>Own policies</td><td>Not required</td></tr>
+            <tr><td><strong>Sample Partner B</strong></td><td>Partner, flagship project</td><td>Self-run</td><td>Not reported</td><td>Own policies</td><td>Not required</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prow" style="margin-top:20px">
+        <div class="pcard">
+          <h2>Monthly hub and partner call</h2>
+          <ul class="list">
+            <li><div><div class="t">Next call</div><div class="s">4 hubs and partners confirmed</div></div><span class="pill y">Upcoming</span></li>
+            <li><div><div class="t">New hub interest</div><div class="s">2 forms from the Start a hub page</div></div><button class="btn ghost sm" type="button">Review</button></li>
+          </ul>
+        </div>
+        <div class="pcard">
+          <h2>Flagship projects</h2>
+          <ul class="list">
+            <li><div><div class="t">Nepal Sarangi project</div><div class="s">Fieldwork late April to mid-June 2027</div></div><span class="pill g">Active</span></li>
+            <li><div><div class="t">Music swap between hubs</div><div class="s">Pairs students across hubs to trade songs</div></div><span class="pill n">Planned</span></li>
+          </ul>
         </div>
       </div>
     </section>
