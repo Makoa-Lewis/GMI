@@ -274,7 +274,7 @@
         links: [{ label: "For partners and investors", href: "partners.html" }]
       };
       return {
-        text: "GMI works as a system, not a bureaucracy. Local hubs run their own programs, starting with the Vanderbilt Chapter, and partner nonprofits share the mission while staying independent. GMI's founder leads with a few trusted advisors, and GMI plans to use a fiscal sponsor before becoming its own nonprofit with a board.\n\nIf you'd like to help, GMI would love to talk.",
+        text: "Local hubs run their own programs, starting with the Vanderbilt Chapter, and partner nonprofits share the mission while staying independent. GMI's founder leads with a few trusted advisors, and GMI plans to use a fiscal sponsor before becoming its own nonprofit with a board.\n\nIf you'd like to help, GMI would love to talk.",
         links: [{ label: "Contact GMI about the board", href: "index.html?topic=Joining%20the%20board#contact" }, { label: "Meet the team", href: "team.html" }]
       };
     }
