@@ -200,7 +200,7 @@
       citations: [{ label: "GMI Nepal project page", href: "nepal.html" }]
     };
     if (has(q, ["when", "where", "fieldwork", "trip", "join", "cohort"])) return {
-      text: "Fieldwork in Nepal is planned for late April to mid-June 2027, with a cohort of students from many schools and fields. The final cohort is chosen by February 28, 2027, and needs-based funding is available.",
+      text: "Fieldwork in Nepal is planned for late April to mid-June 2027, with a cohort of students from many schools and fields. Applications are due March 1, 2027, and needs-based funding is available.",
       references: [],
       citations: [{ label: "Apply to the cohort", href: "apply.html" }, { label: "GMI Nepal project page", href: "nepal.html" }]
     };
@@ -279,7 +279,7 @@
       };
     }
     if (has(q, ["cohort", "nepal trip"])) return {
-      text: "College students from any school or field can apply to the 2027 Nepal cohort. The final cohort is chosen by February 28, 2027, and needs-based funding is available.",
+      text: "College students from any school or field can apply to the 2027 Nepal cohort. Applications are due March 1, 2027, and needs-based funding is available.",
       links: [{ label: "Nepal cohort application", href: "apply.html" }]
     };
     if (has(q, ["apply", "join", "sign up", "cost", "price", "afford", "pay"])) return {
