@@ -200,7 +200,7 @@
       citations: [{ label: "GMI Nepal project page", href: "nepal.html" }]
     };
     if (has(q, ["when", "where", "fieldwork", "trip", "join", "cohort"])) return {
-      text: "Fieldwork in Nepal is planned for late April to mid-June 2027, with a cohort of students from many schools and fields. Applications are due March 1, 2027, and needs-based funding is available.",
+      text: "Fieldwork in Nepal is planned for early May to mid-June 2027, with a cohort of students from many schools and fields. Applications are due March 1, 2027, and needs-based funding is available.",
       references: [],
       citations: [{ label: "Apply to the cohort", href: "apply.html" }, { label: "GMI Nepal project page", href: "nepal.html" }]
     };
