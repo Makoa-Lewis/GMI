@@ -1,0 +1,31 @@
+# Settings for the GMI portal's Supabase project. No secrets belong in this file.
+project_id = "gmi-portal"
+
+[auth]
+site_url = "https://globalmusicinitiative.org/portal/"
+additional_redirect_urls = ["https://globalmusicinitiative.org/portal/reset.html"]
+enable_signup = false          # accounts are by invitation only
+minimum_password_length = 12
+
+[auth.email]
+enable_signup = true           # this only turns email logins on; the line above still blocks sign-ups
+otp_length = 6
+otp_expiry = 600               # login codes last 10 minutes
+
+[auth.email.template.magic_link]
+subject = "Your GMI login code"
+content_path = "./supabase/templates/login-code.html"
+
+[auth.email.template.recovery]
+subject = "Reset your GMI admin password"
+content_path = "./supabase/templates/reset-password.html"
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+# Both functions check who is calling themselves.
+[functions.admin-students]
+verify_jwt = false
+[functions.parent-permission]
+verify_jwt = false

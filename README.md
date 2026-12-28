@@ -8,6 +8,8 @@ Global Music Initiative website
 - login.html, student.html, hub.html, admin.html portal demos with sample data (portal.js). hub.html is for hub leaders and partners
 - plan.html and vanderbilt.html now redirect to partners.html and team.html
 
+- portal/ the real student and admin logins (see below). privacy.html is the privacy page, still a draft
+
 Styles are styles.css, ai.css and v2.css. Forms send through formsubmit.co to info@globalmusicinitiative.org.
 
 ## Hulili AI features
@@ -34,3 +36,20 @@ Right now every answer comes from built-in mock responses, so the site works wit
 Never put an API key in `ai.js`. Anything in front-end JavaScript is public.
 
 Set `mockFallback: false` once the model is live if you'd rather show an error than a mock answer when the backend is down.
+
+## Student portal and admin logins
+
+The pages are in `portal/`. Accounts and data live in Supabase, never in this repository, which is public.
+
+- `portal/index.html` log in · `student.html` student's page · `admin.html` student list and invites · `permission.html` a parent's private link · `reset.html` admin password reset
+- `supabase/migrations/` the database and its access rules · `supabase/functions/` invites, emails and parent permission · `supabase/config.toml` login settings · `supabase/templates/` login emails
+
+Until `portal/config.js` is filled in, the portal only says that logins aren't open yet.
+
+### Turning it on
+
+1. Create a Supabase project, run the migration, deploy both functions, and copy the settings and email templates from `config.toml`. Check that public sign-ups are off.
+2. Set up a Resend account with the globalmusicinitiative.org domain. Use it as Supabase's email (SMTP) sender, and save its key as the function secret `RESEND_API_KEY`.
+3. Put the project's URL and **publishable** key in `portal/config.js`. Never put a secret key in this repository.
+4. Create the first admin in Supabase under Authentication, then add their user id to the `staff` table. They set up their authenticator app the first time they log in.
+5. Test with made-up people, finish `privacy.html`, and point the site's Log in link to `portal/`.
