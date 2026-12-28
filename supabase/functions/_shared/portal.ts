@@ -21,9 +21,12 @@ function secretKey(): string {
 const noSession = { auth: { persistSession: false, autoRefreshToken: false } };
 export const serverClient = () => createClient(env("SUPABASE_URL"), secretKey(), noSession);
 
+/** The caller's login token, or an empty string. */
+export const callerToken = (req: Request) => (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
+
 /** The caller's user id if they are an admin who used their authenticator app, else null. */
 export async function adminId(req: Request): Promise<string | null> {
-  const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
+  const token = callerToken(req);
   if (!token) return null;
   const db = serverClient();
   const { data, error } = await db.auth.getUser(token);
@@ -73,6 +76,22 @@ export const email = (v: unknown) => {
   return /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(e) ? e : "";
 };
 
+/** Checks what was typed about a new student. Used for sign-ups and invites alike. */
+export function studentDetails(body: Record<string, unknown>, studentEmail: string) {
+  const s = {
+    first: text(body.first_name, 60), email: studentEmail, age: text(body.age_group, 10),
+    instrument: text(body.instrument, 60),
+    guardian: text(body.guardian_name, 120), guardianEmail: email(body.guardian_email),
+  };
+  const minor = s.age === "13-17";
+  const problem = s.age === "under-13" ? "too_young"
+    : !s.first || !s.email || !["13-17", "18+"].includes(s.age) ? "missing_details"
+    : minor && (!s.guardian || !s.guardianEmail) ? "guardian_needed"
+    : minor && s.guardianEmail === s.email ? "same_email"
+    : "";
+  return { ...s, minor, problem };
+}
+
 export function newToken(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(32));
   return btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
@@ -104,7 +123,7 @@ export const askParent = (to: string, guardian: string, student: string, token: 
   sendEmail(to, `Your permission is needed for ${student}'s GMI student portal`,
 `Hello ${guardian},
 
-${student} has been invited to the student portal of the Global Music Initiative (GMI).
+${student} would like to use the student portal of the Global Music Initiative (GMI).
 Because ${student} is under 18, the account stays closed until you decide.
 
 Read what the portal does and give or refuse permission here:

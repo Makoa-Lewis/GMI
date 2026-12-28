@@ -16,6 +16,9 @@ if (window.Portal) (function (P) {
       fact("Instrument", me.instrument || "Not chosen yet");
       fact("Sending recordings", me.recordings_ok ? "Allowed" : "Not allowed");
       $("open").hidden = false;
-    } else $(me.status === "paused" ? "paused" : "waiting").hidden = false;
+    } else {
+      if (!me.parent_emailed) $("wait-text").textContent = "Your account needs a yes from your parent or guardian, but our email to them hasn't gone out yet. GMI can see this and will send it again.";
+      $(me.status === "paused" ? "paused" : "waiting").hidden = false;
+    }
   });
 })(window.Portal);

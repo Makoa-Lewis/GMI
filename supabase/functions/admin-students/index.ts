@@ -1,5 +1,5 @@
 // Admin only: invite a student, send an email again, or delete a student.
-import { adminId, askParent, email, fingerprint, newToken, reply, serve, serverClient, text, welcomeStudent } from "../_shared/portal.ts";
+import { adminId, askParent, email, fingerprint, newToken, reply, serve, serverClient, studentDetails, text, welcomeStudent } from "../_shared/portal.ts";
 
 serve(async (req, body) => {
   const admin = await adminId(req);
@@ -7,16 +7,8 @@ serve(async (req, body) => {
   const db = serverClient();
 
   if (body.action === "invite") {
-    const s = {
-      first: text(body.first_name, 60), email: email(body.email), age: text(body.age_group, 10),
-      instrument: text(body.instrument, 60),
-      guardian: text(body.guardian_name, 120), guardianEmail: email(body.guardian_email),
-    };
-    if (s.age === "under-13") return reply({ error: "too_young" }, 400);
-    if (!s.first || !s.email || !["13-17", "18+"].includes(s.age)) return reply({ error: "missing_details" }, 400);
-    const minor = s.age === "13-17";
-    if (minor && (!s.guardian || !s.guardianEmail)) return reply({ error: "guardian_needed" }, 400);
-    if (minor && s.guardianEmail === s.email) return reply({ error: "same_email" }, 400);
+    const s = studentDetails(body, email(body.email)), minor = s.minor;
+    if (s.problem) return reply({ error: s.problem }, 400);
 
     const made = await db.auth.admin.createUser({ email: s.email, email_confirm: true });
     if (made.error || !made.data.user) {

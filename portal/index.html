@@ -31,20 +31,52 @@
 <div id="app" hidden>
   <section id="student-login" class="panel">
     <h1>Student log in</h1>
-    <p class="sub">Type in the email address GMI invited. We'll send you a code. There's no password to remember.</p>
+    <p class="sub">Type in your email address. We'll send you a code. There's no password to remember.</p>
     <form id="email-form">
       <div class="field"><label for="email">Your email</label><input id="email" type="email" autocomplete="email" required maxlength="254"></div>
       <button class="btn" type="submit">Email me a code</button>
       <p class="form-status" role="status"></p>
     </form>
-    <form id="code-form" hidden>
+    <p class="switch">New here? <a href="#new">Create an account</a></p>
+    <p class="switch">Work with GMI? <a href="#admin">Admin log in</a></p>
+  </section>
+
+  <section id="sign-up" class="panel" hidden>
+    <h1>Create your account</h1>
+    <p class="sub" id="sign-up-intro">It's free. We'll email you a code to check that the address is yours.</p>
+    <form id="sign-up-form">
+      <div class="field"><label for="n-age">How old are you?</label><select id="n-age" required><option value="">Choose one</option><option value="under-13">Under 13</option><option value="13-17">13 to 17</option><option value="18+">18 or older</option></select></div>
+      <div id="n-details" class="stack" hidden>
+        <div class="field"><label for="n-first">Your first name</label><input id="n-first" autocomplete="given-name" required maxlength="60"></div>
+        <div class="field" id="n-email-field"><label for="n-email">Your email</label><input id="n-email" type="email" autocomplete="email" required maxlength="254"></div>
+        <div class="field"><label for="n-instrument">Your instrument <span class="opt">(optional)</span></label><input id="n-instrument" autocomplete="off" maxlength="60"></div>
+        <div id="n-guardian" class="stack" hidden>
+          <p class="notice-box">Because you're under 18, a parent or guardian has to say yes before your account opens. We'll email them a private link.</p>
+          <div class="field"><label for="n-g-name">Parent or guardian's name</label><input id="n-g-name" autocomplete="off" maxlength="120"></div>
+          <div class="field"><label for="n-g-email">Parent or guardian's email</label><input id="n-g-email" type="email" autocomplete="off" maxlength="254"></div>
+        </div>
+        <p class="hint">Hulili, our music coach, is an AI, and GMI staff can review chats to keep everyone safe. Read our <a href="/privacy.html">privacy page</a>.</p>
+        <button class="btn" type="submit">Create my account</button>
+      </div>
+      <p class="form-status" role="status"></p>
+    </form>
+    <p class="switch">Already have an account? <a href="#student">Log in</a></p>
+  </section>
+
+  <section id="too-young" class="panel" hidden>
+    <h1>We can't make an account for you yet</h1>
+    <p class="sub">We'd still love to make music with you! Ask a parent or guardian to write to <a href="mailto:info@globalmusicinitiative.org">info@globalmusicinitiative.org</a>, and a real person from GMI will write back.</p>
+  </section>
+
+  <section id="check-email" class="panel" hidden>
+    <h1>Check your email</h1>
+    <form id="code-form">
       <p id="code-sent"></p>
       <div class="field"><label for="code">6-digit code</label><input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,8}" required maxlength="8"></div>
-      <button class="btn" type="submit">Log in</button>
+      <button class="btn" type="submit">Continue</button>
       <button class="linkish dark" id="start-over" type="button">Use a different email or get a new code</button>
       <p class="form-status" role="status"></p>
     </form>
-    <p class="switch">Work with GMI? <a href="#admin">Admin log in</a></p>
   </section>
 
   <section id="admin-login" class="panel" hidden>

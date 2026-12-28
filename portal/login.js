@@ -1,12 +1,41 @@
-/* Log in page: students get an emailed code; admins use a password and an authenticator app. */
+/* Log in page: students get an emailed code, new or not; admins use a password and an authenticator app. */
 if (window.Portal) (function (P) {
   "use strict";
-  var $ = P.$, db = P.db, email = "", factorId = "";
+  var $ = P.$, db = P.db, email = "", factorId = "", newStudent = null, backTo = "student-login", verified = false, problem = "";
+  var AGE_NOTE = "gmi-portal-age";
+  var WHY = {
+    same_email: "Your parent or guardian's email has to be different from yours.",
+    guardian_needed: "Please add your parent or guardian's name and email.",
+    missing_details: "Please check your name and age.",
+    guardian_limit: "We can't send more requests to that parent's email. Please write to info@globalmusicinitiative.org.",
+    login_needed: "That took too long. Please reload the page and start again."
+  };
 
   function show(id) {
-    ["student-login", "admin-login", "second-step"].forEach(function (s) { $(s).hidden = s !== id; });
+    ["student-login", "sign-up", "too-young", "check-email", "admin-login", "second-step"].forEach(function (s) { $(s).hidden = s !== id; });
   }
-  function fromHash() { show(location.hash === "#admin" ? "admin-login" : "student-login"); }
+  function fromHash() {
+    if (location.hash === "#admin") show("admin-login");
+    else if (location.hash === "#student" && verified) {
+      verified = false; db.auth.signOut(); show("student-login");
+    } else if (location.hash === "#new" || verified) showSignUp();
+    else show("student-login");
+  }
+  function showSignUp() {
+    // Someone who said they're under 13 can't go back and pick another age in this tab.
+    show(sessionStorage.getItem(AGE_NOTE) ? "too-young" : "sign-up");
+    $("n-email-field").hidden = verified; $("n-email").required = !verified;
+    if (verified) $("sign-up-intro").textContent = "Your email is checked. Tell us a little about you to finish.";
+  }
+  async function tooYoung() {
+    sessionStorage.setItem(AGE_NOTE, "1");
+    $("sign-up-form").reset(); newStudent = null;
+    show("too-young");
+    if (!verified) return;
+    // They had already checked an email address, so have the server forget it.
+    verified = false;
+    try { await P.call("student-signup", { age_group: "under-13" }); } finally { await db.auth.signOut(); }
+  }
 
   async function route() {
     var me = await P.account();
@@ -16,8 +45,31 @@ if (window.Portal) (function (P) {
       if (me.verified) location.replace("admin.html"); else await secondStep();
       return true;
     }
-    await db.auth.signOut();
-    return false;
+    // A checked email address with no account yet: finish signing up.
+    if (newStudent) {
+      var r = await P.call("student-signup", newStudent);
+      newStudent = null;
+      if (r.status === 200 || r.data.error === "already_set_up") { location.replace("student.html"); return true; }
+      problem = WHY[r.data.error] || "Something went wrong. Please try again.";
+      verified = true; showSignUp();
+      P.status($("sign-up-form"), problem, false);
+      return true;
+    }
+    verified = true; showSignUp();
+    return true;
+  }
+
+  async function sendCode(address, isNew) {
+    email = address;
+    var r = await db.auth.signInWithOtp({ email: email, options: { shouldCreateUser: isNew } });
+    if (r.error && r.error.status === 429) return "Please wait a minute before asking for another code.";
+    if (r.error && (isNew || !r.error.status || r.error.status >= 500)) throw r.error;
+    // When logging in, the same words whether or not the address has an account.
+    $("code-sent").textContent = isNew ? "We sent a code to " + email + ". Check your spam folder too."
+      : "If " + email + " has an account, a code is on its way. Check your spam folder too.";
+    backTo = isNew ? "sign-up" : "student-login";
+    P.status($("code-form"), ""); $("code").value = "";
+    show("check-email"); $("code").focus();
   }
 
   async function secondStep() {
@@ -41,22 +93,33 @@ if (window.Portal) (function (P) {
   }
 
   P.onSubmit($("email-form"), async function () {
-    email = $("email").value.trim();
-    var r = await db.auth.signInWithOtp({ email: email, options: { shouldCreateUser: false } });
-    if (r.error && r.error.status === 429) return "Please wait a minute before asking for another code.";
-    if (r.error && (!r.error.status || r.error.status >= 500)) throw r.error;
-    // The same words whether or not the address was invited.
-    $("code-sent").textContent = "If " + email + " has been invited, a code is on its way. Check your spam folder too.";
-    $("email-form").hidden = true; $("code-form").hidden = false; $("code").focus();
+    newStudent = null;
+    return sendCode($("email").value.trim(), false);
+  });
+
+  $("n-age").addEventListener("change", function () {
+    var age = $("n-age").value, minor = age === "13-17";
+    if (age === "under-13") { tooYoung(); return; }
+    $("n-details").hidden = !age; $("n-guardian").hidden = !minor;
+    $("n-g-name").required = $("n-g-email").required = minor;
+  });
+  P.onSubmit($("sign-up-form"), async function () {
+    var minor = $("n-age").value === "13-17", mine = $("n-email").value.trim(), theirs = $("n-g-email").value.trim();
+    if (minor && !verified && mine.toLowerCase() === theirs.toLowerCase()) return WHY.same_email;
+    newStudent = { age_group: $("n-age").value, first_name: $("n-first").value, instrument: $("n-instrument").value,
+                   guardian_name: minor ? $("n-g-name").value : "", guardian_email: minor ? theirs : "" };
+    if (!verified) return sendCode(mine, true);
+    problem = "";
+    await route();
+    return problem;
   });
   $("start-over").addEventListener("click", function () {
-    $("code").value = ""; P.status($("code-form"), "");
-    $("code-form").hidden = true; $("email-form").hidden = false; $("email").focus();
+    show(backTo);
   });
   P.onSubmit($("code-form"), async function () {
     var r = await db.auth.verifyOtp({ email: email, token: P.digits($("code").value), type: "email" });
     if (r.error) return "That code didn't work. It may be mistyped or too old.";
-    if (!(await route())) return "This account isn't set up yet. Please write to info@globalmusicinitiative.org.";
+    await route();
   });
 
   P.onSubmit($("password-form"), async function () {
@@ -64,7 +127,9 @@ if (window.Portal) (function (P) {
     $("password").value = "";
     if (r.error && r.error.status === 429) return "Too many tries. Please wait a few minutes.";
     if (r.error) return "That email and password don't match.";
-    if (!(await route())) return "This account isn't an admin account.";
+    var me = await P.account();
+    if (!me || me.kind !== "staff") { await db.auth.signOut(); return "This account isn't an admin account."; }
+    await route();
   });
   $("forgot").addEventListener("click", async function () {
     var form = $("password-form"), who = $("admin-email");

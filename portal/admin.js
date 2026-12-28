@@ -49,7 +49,7 @@ if (window.Portal) (function (P) {
 
   function row(s) {
     var tr = el("tr"), p = s.permissions, name = el("td"), perm = el("td"), acc = el("td"), act = el("td");
-    name.append(el("strong", s.first_name), el("small", s.email));
+    name.append(el("strong", s.first_name), el("small", s.email), el("small", s.made_by === "self" ? "Signed up on their own" : "Added by an admin"));
     perm.append(permission(s));
     if (p) perm.append(el("small", p.guardian_name), el("small", p.guardian_email));
     acc.append({ active: pill("Open", "g"), waiting: pill("Closed until parent says yes", "y"), paused: pill("Paused", "r") }[s.status]);
@@ -78,7 +78,7 @@ if (window.Portal) (function (P) {
   }
 
   async function list() {
-    var r = await must(db.from("students").select("id, first_name, email, age_group, instrument, status, permissions(guardian_name, guardian_email, portal_ok, recordings_ok, sent_at)").order("created_at"));
+    var r = await must(db.from("students").select("id, first_name, email, age_group, instrument, status, made_by, permissions(guardian_name, guardian_email, portal_ok, recordings_ok, sent_at)").order("created_at"));
     $("rows").replaceChildren.apply($("rows"), r.data.map(row));
     $("empty").hidden = r.data.length > 0;
   }
