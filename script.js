@@ -56,7 +56,7 @@
       var fd=new FormData(af),roles=fd.getAll("roles");fd.delete("roles");fd.append("roles",roles.join(", "));
       fd.set("_replyto",af.elements["email"].value.trim());
       fetch("https://formsubmit.co/ajax/info@globalmusicinitiative.org",{method:"POST",headers:{"Accept":"application/json"},body:fd})
-        .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){if(j&&String(j.success)==="false")throw new Error(j.message);var n=af.elements["name"].value.trim().split(" ")[0];af.reset();ast.className="form-status ok";ast.textContent="Thank you, "+n+". Your application was received. We'll be in touch before February 28, 2027."})
+        .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){if(j&&String(j.success)==="false")throw new Error(j.message);var n=af.elements["name"].value.trim().split(" ")[0];af.reset();ast.className="form-status ok";ast.textContent="Thank you, "+n+". Your application was received. We'll be in touch soon."})
         .catch(function(){ast.className="form-status err";ast.textContent="Your application couldn't be sent. Please try again, or email info@globalmusicinitiative.org."})
         .then(function(){asend.disabled=false});
     });
