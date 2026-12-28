@@ -1,5 +1,5 @@
 # Settings for the GMI portal's Supabase project. No secrets belong in this file.
-project_id = "gmi-portal"
+project_id = "dmxeapehjtkcwfvnqyle"
 
 [auth]
 site_url = "https://globalmusicinitiative.org/portal/"

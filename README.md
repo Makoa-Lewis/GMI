@@ -44,12 +44,12 @@ The pages are in `portal/`. Accounts and data live in Supabase, never in this re
 - `portal/index.html` log in · `student.html` student's page · `admin.html` student list and invites · `permission.html` a parent's private link · `reset.html` admin password reset
 - `supabase/migrations/` the database and its access rules · `supabase/functions/` invites, emails and parent permission · `supabase/config.toml` login settings · `supabase/templates/` login emails
 
-Until `portal/config.js` is filled in, the portal only says that logins aren't open yet.
+The Supabase project is `gmi-portal` (`dmxeapehjtkcwfvnqyle`). The database and both functions are already set up there. If `portal/config.js` is emptied, the portal says that logins aren't open yet.
 
 ### Turning it on
 
-1. Create a Supabase project, run the migration, deploy both functions, and copy the settings and email templates from `config.toml`. Check that public sign-ups are off.
+1. In Supabase, copy the login settings and email templates from `config.toml`. Turn public sign-ups off.
 2. Set up a Resend account with the globalmusicinitiative.org domain. Use it as Supabase's email (SMTP) sender, and save its key as the function secret `RESEND_API_KEY`.
-3. Put the project's URL and **publishable** key in `portal/config.js`. Never put a secret key in this repository.
+3. Never put a secret key in this repository. `portal/config.js` holds only the project's URL and publishable key, which are safe to be public.
 4. Create the first admin in Supabase under Authentication, then add their user id to the `staff` table. They set up their authenticator app the first time they log in.
 5. Test with made-up people, finish `privacy.html`, and point the site's Log in link to `portal/`.
