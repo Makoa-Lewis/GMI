@@ -8,6 +8,8 @@ Global Music Initiative website
 - login.html, student.html, hub.html, admin.html portal demos with sample data (portal.js). hub.html is for hub leaders and partners
 - plan.html and vanderbilt.html now redirect to partners.html and team.html
 
+- portal/ the real student and admin logins (see below). privacy.html is the privacy page. login.html links to both the real logins and the demos
+
 Styles are styles.css, ai.css and v2.css. Forms send through formsubmit.co to info@globalmusicinitiative.org.
 
 ## Hulili AI features
@@ -34,3 +36,20 @@ Right now every answer comes from built-in mock responses, so the site works wit
 Never put an API key in `ai.js`. Anything in front-end JavaScript is public.
 
 Set `mockFallback: false` once the model is live if you'd rather show an error than a mock answer when the backend is down.
+
+## Student portal and admin logins
+
+The pages are in `portal/`. Accounts and data live in Supabase, never in this repository, which is public.
+
+- `portal/index.html` log in and create an account · `student.html` student's page · `admin.html` student list and invites · `permission.html` a parent's private link · `reset.html` admin password reset
+- `supabase/migrations/` the database and its access rules · `supabase/functions/` sign-ups, invites, emails and parent permission · `supabase/config.toml` login settings · `supabase/templates/` login emails
+
+The Supabase project is `gmi-portal` (`dmxeapehjtkcwfvnqyle`). The database and all three functions are already set up there. If `portal/config.js` is emptied, the portal says that logins aren't open yet.
+
+### Turning it on
+
+1. In Supabase, copy the login settings and email templates from `config.toml`. Leave sign-ups on: a new login has no access until the `student-signup` function makes it a student account, and nothing on the website can make an admin. The login code template is used twice, for "Magic link" and "Confirm sign up".
+2. Set up a Resend account with the globalmusicinitiative.org domain. Use it as Supabase's email (SMTP) sender, and save its key as the function secret `RESEND_API_KEY`.
+3. Never put a secret key in this repository. `portal/config.js` holds only the project's URL and publishable key, which are safe to be public.
+4. Create the first admin in Supabase under Authentication, then add their user id to the `staff` table. They set up their authenticator app the first time they log in.
+5. Test with made-up people, finish `privacy.html`, and point the site's Log in link to `portal/`.

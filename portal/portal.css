@@ -1,0 +1,32 @@
+/* GMI portal: logins, permission and admin. Builds on styles.css and v2.css. */
+[hidden]{display:none!important}
+body{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;width:100%}
+main section{padding:0}
+main h1{font-size:clamp(28px,4vw,38px)}
+main h2{font-size:22px}
+.portal-narrow{max-width:620px;padding-block:40px 64px}
+.portal-page{padding-block:36px 64px}
+.panel,#open,.portal-page #app{display:flex;flex-direction:column;gap:18px}
+.sub{color:var(--muted)}
+.hint{color:var(--muted);font-size:16px}
+.switch{font-size:16px;color:var(--muted)}
+main form .btn{align-self:flex-start}
+.notice-box{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--sea);border-radius:12px;padding:14px 18px;font-size:17px}
+.linkish{font:inherit;font-size:16px;font-weight:600;background:none;border:0;padding:10px 4px;cursor:pointer;text-decoration:underline;color:var(--sun)}
+.linkish.dark{color:var(--sea);align-self:flex-start}
+.linkish.danger{color:#A2361C}
+.howto,.plain{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px}
+#qr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.key{font-size:16px;overflow-wrap:anywhere}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:0}
+.facts dt{color:var(--muted)}.facts dd{margin:0;font-weight:600}
+.table-box{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td small{display:block;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+td .linkish{font-size:15px;padding:4px 8px 4px 0}
+.invite{display:flex;flex-direction:column;gap:14px;margin-top:20px}
+.form-row{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.portal-foot{display:flex;flex-wrap:wrap;gap:20px;padding-block:20px;font-size:15px;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:18px}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://*.supabase.co; form-action 'self'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Parent permission · GMI</title>
+<meta name="theme-color" content="#0B3C5D">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/ai.css">
+<link rel="stylesheet" href="/v2.css">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body>
+<header class="portal-bar">
+  <div class="wrap">
+    <a class="brand" href="/index.html" aria-label="Global Music Initiative home"><svg viewBox="-2 -2 176 106" aria-hidden="true" focusable="false"><g fill="none" stroke-width="9" stroke-linecap="round"><path d="M7.82 28.36V73.64" stroke="#5FB062"/><path d="M23.45 12.58V89.42" stroke="#5FB062"/><path d="M39.09 5.91V96.09" stroke="#5FB062"/><path d="M54.73 4.64V97.36" stroke="#5FB062"/><path d="M70.36 8.32V93.68" stroke="#F2C230"/><path d="M86.00 18.41V83.59" stroke="#F2C230"/><path d="M101.64 8.32V93.68" stroke="#F2C230"/><path d="M117.27 4.64V97.36" stroke="#4FA3DB"/><path d="M132.91 5.91V96.09" stroke="#4FA3DB"/><path d="M148.55 12.58V89.42" stroke="#4FA3DB"/><path d="M164.18 28.36V73.64" stroke="#4FA3DB"/></g></svg><span>GMI</span></a>
+    <span class="portal-tag">Parents</span>
+    <div class="who" id="who" hidden><span id="who-name"></span><button class="linkish" id="log-out" type="button">Log out</button></div>
+  </div>
+</header>
+<main class="wrap portal-narrow">
+<noscript><p>The portal needs JavaScript turned on.</p></noscript>
+<p class="notice-box" id="closed" hidden><strong>Logins aren't open yet.</strong> Please check back soon, or write to <a href="mailto:info@globalmusicinitiative.org">info@globalmusicinitiative.org</a>.</p>
+<div id="app" hidden>
+  <section id="bad-link" class="panel" hidden>
+    <h1>This link doesn't work</h1>
+    <p class="sub">It may be incomplete, or a newer email may have replaced it. Use the newest email from GMI, or write to <a href="mailto:info@globalmusicinitiative.org">info@globalmusicinitiative.org</a>.</p>
+  </section>
+  <section id="ask" class="panel" hidden>
+    <h1>Permission for <span class="student"></span></h1>
+    <p class="notice-box" id="current" hidden></p>
+    <p class="sub"><span class="student"></span> would like to use the student portal of the Global Music Initiative (GMI). Because <span class="student"></span> is under 18, the account stays closed unless you say yes.</p>
+    <h2>What you should know</h2>
+    <ul class="plain">
+      <li><strong>Hulili is an AI music coach.</strong> It is not a person or a teacher, and it can make mistakes.</li>
+      <li><strong>GMI staff can read the chats</strong> to keep students safe and to check Hulili's answers.</li>
+      <li><strong>What GMI keeps:</strong> first name, email, age group, instrument, your name and email, and what the student does in the portal, such as chats and practice notes.</li>
+      <li><strong>Who else handles it:</strong> the companies that run the portal for GMI. The <a href="/privacy.html" target="_blank" rel="noopener">privacy page</a> names them.</li>
+      <li><strong>You can change your mind</strong> at any time with this same link, and you can ask GMI to delete everything.</li>
+    </ul>
+    <form id="permission-form">
+      <fieldset class="group"><legend>Can this student use the portal and Hulili?</legend>
+        <label class="consent"><input type="radio" name="portal" value="yes" required> Yes, I give permission</label>
+        <label class="consent"><input type="radio" name="portal" value="no"> No, keep the account closed</label>
+      </fieldset>
+      <fieldset class="group" id="recordings-group"><legend>Can this student send recordings of their playing?</legend>
+        <p class="hint">This is separate, and saying no doesn't affect the rest of the portal. Recordings would be used only to give the student feedback, and GMI staff could listen to them.</p>
+        <label class="consent"><input type="radio" name="recordings" value="yes"> Yes, recordings are OK</label>
+        <label class="consent"><input type="radio" name="recordings" value="no" checked> No recordings</label>
+      </fieldset>
+      <div class="field"><label for="signed">Your full name</label><input id="signed" autocomplete="name" required maxlength="120"></div>
+      <label class="consent"><input type="checkbox" id="guardian" required> I am this student's parent or legal guardian.</label>
+      <button class="btn" type="submit">Send my answer</button>
+      <p class="form-status" role="status"></p>
+    </form>
+  </section>
+  <section id="done" class="panel" hidden><h1>Thank you</h1><p class="sub" id="done-text"></p><p>Keep the email with your link. You can use it to change your answer.</p></section>
+</div>
+</main>
+<div class="portal-foot wrap"><a href="/privacy.html">Privacy</a><a href="mailto:info@globalmusicinitiative.org">info@globalmusicinitiative.org</a></div>
+<script src="config.js"></script>
+<script src="vendor/supabase-2.121.0.js"></script>
+<script src="portal-core.js"></script>
+<script src="permission.js"></script>
+</body>
+</html>
