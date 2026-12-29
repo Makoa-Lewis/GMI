@@ -14,7 +14,14 @@ if (window.Portal) (function (P) {
   function show(id) {
     ["student-login", "sign-up", "too-young", "check-email", "admin-login", "second-step"].forEach(function (s) { $(s).hidden = s !== id; });
   }
+  /* Students and chapter teams log in the same way, with an emailed code. */
+  function setKind(chapter) {
+    $("login-title").textContent = chapter ? "Chapter log in" : "Student log in";
+    $("chapter-note").hidden = $("to-student").hidden = !chapter;
+    $("to-new").hidden = $("to-chapter").hidden = chapter;
+  }
   function fromHash() {
+    setKind(location.hash === "#chapter");
     if (location.hash === "#admin") show("admin-login");
     else if (location.hash === "#student" && verified) {
       verified = false; db.auth.signOut(); show("student-login");
@@ -41,6 +48,7 @@ if (window.Portal) (function (P) {
     var me = await P.account();
     if (!me) return false;
     if (me.kind === "student") { location.replace("student.html"); return true; }
+    if (me.kind === "chapter") { location.replace("tasks.html"); return true; }
     if (me.kind === "staff") {
       if (me.verified) location.replace("admin.html"); else await secondStep();
       return true;

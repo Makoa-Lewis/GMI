@@ -139,7 +139,7 @@
     ["About GMI",[["Home","index.html"],["How it works","how.html"],["Founder","makoa.html"],["Team","team.html"]]],
     ["Our work",[["Nepal Project","nepal.html"],["Chapters and cohorts","chapters.html"],["Hubs and partners","network.html"],["Try the Hulili preview","index.html#roadmap"]]],
     ["Get involved",[["Apply as a student","join.html"],["Become a member","member.html"],["2027 Nepal cohort","apply.html"],["Sponsors and investors","partners.html"],["Contact","index.html#contact"]]],
-    ["Log in",[["Student log in","portal/"],["Admin log in","portal/#admin"]]]
+    ["Log in",[["Student log in","portal/"],["Chapter log in","portal/#chapter"],["Admin log in","portal/#admin"]]]
   ];
   var here=location.pathname.split("/").pop()||"index.html";
   if(!/\./.test(here))here+=".html";
