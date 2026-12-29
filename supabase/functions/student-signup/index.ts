@@ -14,8 +14,9 @@ serve(async (req, body) => {
 
   const staff = await db.from("staff").select("user_id").eq("user_id", user.id).maybeSingle();
   const student = await db.from("students").select("id").eq("id", user.id).maybeSingle();
-  if (staff.error || student.error) return reply({ error: "server_error" }, 500);
-  if (staff.data || student.data) return reply({ error: "already_set_up" }, 409);
+  const chapter = await db.from("team").select("id").eq("user_id", user.id).maybeSingle();
+  if (staff.error || student.error || chapter.error) return reply({ error: "server_error" }, 500);
+  if (staff.data || student.data || chapter.data) return reply({ error: "already_set_up" }, 409);
 
   const s = studentDetails(body, email(user.email));
   if (s.problem === "too_young") {

@@ -368,3 +368,4 @@ a.team-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px -16px rgba(1
 /* social links in the footer */
 .social{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px}
 .foot .social a{color:var(--on-navy);font-weight:600;font-size:15px;padding:8px 0}
+.welcome .login-pair{grid-template-columns:minmax(0,1fr)}

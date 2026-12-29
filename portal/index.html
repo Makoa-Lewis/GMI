@@ -30,15 +30,18 @@
 <p class="notice-box" id="closed" hidden><strong>Logins aren't open yet.</strong> Please check back soon, or write to <a href="mailto:info@globalmusicinitiative.org">info@globalmusicinitiative.org</a>.</p>
 <div id="app" hidden>
   <section id="student-login" class="panel">
-    <h1>Student log in</h1>
+    <h1 id="login-title">Student log in</h1>
     <p class="sub">Type in your email address. We'll send you a code. There's no password to remember.</p>
     <form id="email-form">
       <div class="field"><label for="email">Your email</label><input id="email" type="email" autocomplete="email" required maxlength="254"></div>
       <button class="btn" type="submit">Email me a code</button>
       <p class="form-status" role="status"></p>
     </form>
-    <p class="switch">New here? <a href="#new">Create an account</a></p>
-    <p class="switch">Work with GMI? <a href="#admin">Admin log in</a></p>
+    <p class="switch" id="to-new">New here? <a href="#new">Create an account</a></p>
+    <p class="notice-box" id="chapter-note" hidden>Chapter accounts need GMI's approval, so you can't sign up for one. A GMI admin adds you, and then you log in with that email.</p>
+    <p class="switch" id="to-chapter">On a chapter's team? <a href="#chapter">Chapter log in</a></p>
+    <p class="switch" id="to-student" hidden>Not on a chapter's team? <a href="#student">Student log in</a></p>
+    <p class="switch">Work for Big GMI? <a href="#admin">Admin log in</a></p>
   </section>
 
   <section id="sign-up" class="panel" hidden>
