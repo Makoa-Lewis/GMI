@@ -360,3 +360,11 @@ a.team-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px -16px rgba(1
 .ex .btn{margin-top:auto}
 @media (max-width:960px){.explore{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.explore{grid-template-columns:minmax(0,1fr);gap:18px}.ex-pic{height:84px}.ex-pic svg{width:44px;height:44px}}
+
+/* deadline banner */
+.deadline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 18px;padding:6px 20px;background:var(--sun);color:var(--navy-deep);font-size:16px;text-align:center}
+.deadline a{font-weight:700;padding:8px 0;text-underline-offset:3px}
+
+/* social links in the footer */
+.social{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px}
+.foot .social a{color:var(--on-navy);font-weight:600;font-size:15px;padding:8px 0}

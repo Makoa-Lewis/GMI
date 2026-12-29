@@ -158,3 +158,14 @@
   bar.addEventListener("close",function(){document.documentElement.classList.remove("side-lock")});
   bar.addEventListener("click",function(e){if(e.target===bar||e.target.closest(".side-close")||e.target.closest("a"))bar.close()});
 })();
+
+/* social links: add ["Instagram","https://..."] here and it shows in every footer. Empty shows nothing. */
+(function(){
+  var social=[];
+  var box=document.querySelector(".foot > div");
+  if(!box||!social.length)return;
+  var row=document.createElement("nav");
+  row.className="social";row.setAttribute("aria-label","GMI on social media");
+  social.forEach(function(s){var a=document.createElement("a");a.href=s[1];a.textContent=s[0];a.rel="me noopener";row.appendChild(a)});
+  box.appendChild(row);
+})();
