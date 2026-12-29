@@ -51,7 +51,7 @@
       try {
         if (!window.GMI_AI) throw new Error("not ready");
         var res = await window.GMI_AI.queryCustomAIModel(q, form.getAttribute("data-task") === "hub" ? { task: "hub" } : { task: "coach", instrument: "snare drum" });
-        pending.textContent = res.text || "I don't have an answer for that yet. Try asking your mentor.";
+        pending.textContent = res.text || "I don't have an answer for that yet. Try asking your chapter leader.";
         if (res.links && res.links.length) {
           var l = document.createElement("div");
           l.className = "msg-src";

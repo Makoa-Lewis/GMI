@@ -3,7 +3,7 @@ Global Music Initiative website
 
 ## Pages
 - index.html home · how.html how it works · makoa.html founder portfolio
-- join.html student application with financial need · mentor.html mentor interest · apply.html 2027 Nepal cohort
+- join.html student application with financial need · member.html member interest · apply.html 2027 Nepal cohort
 - nepal.html Nepal project and archive explorer · team.html team and governance · partners.html partners and investors · network.html hubs and partners (start a hub, become a partner)
 - login.html, student.html, hub.html, admin.html portal demos with sample data (portal.js). hub.html is for hub leaders and partners
 - plan.html and vanderbilt.html now redirect to partners.html and team.html
@@ -16,7 +16,7 @@ Styles are styles.css, ai.css and v2.css. Forms send through formsubmit.co to in
 
 Files are `ai.css` and `ai.js`, loaded on every page.
 
-- **Mentorship Advisor** is in the `#mentorship` section of `index.html`
+- **Roadmap preview** is in the `#roadmap` section of `index.html`
 - **Archival AI Explorer** is in the `#archive` section of `index.html`
 - **Ask Hulili drawer** is added to every page automatically by `ai.js`
 

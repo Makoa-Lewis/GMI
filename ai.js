@@ -1,6 +1,6 @@
 /* ==========================================================
    Hulili · GMI AI features
-   1. Mentorship & Portfolio Advisor   (#mentor-advisor)
+   1. Roadmap preview   (#roadmap-advisor)
    2. Archival AI Explorer             (#archive-explorer)
    3. Floating assistant drawer        (added to every page)
 
@@ -20,7 +20,7 @@
      { prompt, task, parameters, page }
    EXPECTED RESPONSE (JSON, every field optional except text)
      { text, roadmap:{title,summary,steps:[{title,detail}]},
-       mentors:[{name,role,initials}], resources:[{label,href}],
+       resources:[{label,href}],
        references:[{type:"audio"|"doc",title,detail,status}],
        citations:[{label,href}], links:[{label,href}] }
    ========================================================== */
@@ -41,7 +41,7 @@
   /**
    * Query the custom-trained GMI model.
    * @param {string} prompt   User text (or a built prompt for structured tasks)
-   * @param {object} parameters  { task: "mentorship-roadmap" | "archive-qa" | "assistant", ...task fields }
+   * @param {object} parameters  { task: "roadmap" | "archive-qa" | "assistant", ...task fields }
    * @returns {Promise<object>} normalized response (see header)
    */
   async function queryCustomAIModel(prompt, parameters) {
@@ -92,7 +92,6 @@
         title: str(d.roadmap.title), summary: str(d.roadmap.summary),
         steps: arr(d.roadmap.steps).map(function (s) { return { title: str(s.title), detail: str(s.detail) }; })
       } : null,
-      mentors: arr(d.mentors).map(function (m) { return { name: str(m.name), role: str(m.role), initials: str(m.initials) }; }),
       resources: arr(d.resources).map(safeLink),
       references: arr(d.references).map(function (r) { return { type: r.type === "audio" ? "audio" : "doc", title: str(r.title), detail: str(r.detail), status: str(r.status) }; }),
       citations: arr(d.citations).map(safeLink),
@@ -111,7 +110,7 @@
     var d = GMI_AI_CONFIG.mockDelayMs;
     await wait(d[0] + Math.random() * (d[1] - d[0]));
     var out;
-    if (p.task === "mentorship-roadmap") out = mockMentorship(p);
+    if (p.task === "roadmap") out = mockRoadmap(p);
     else if (p.task === "archive-qa") out = mockArchive(prompt);
     else if (p.task === "coach") out = mockCoach(prompt);
     else if (p.task === "hub") out = mockHub(prompt);
@@ -123,12 +122,12 @@
 
   function has(text, words) { text = (text || "").toLowerCase(); return words.some(function (w) { return text.indexOf(w) >= 0; }); }
 
-  function mockMentorship(p) {
+  function mockRoadmap(p) {
     var cat = p.category || "Performance", level = p.level || "Undergraduate", goal = p.goal || "Career pathways";
     var steps = {
       "Grant writing": [
         { title: "Find two funders that fit", detail: "Look for grants that match " + cat.toLowerCase() + " work at the " + level.toLowerCase() + " level. Your school's fellowship office is the best first stop." },
-        { title: "Draft a one-page project summary", detail: "Say what you'll do, who it serves, and what it costs. A mentor reviews it with you before you write the full application." },
+        { title: "Draft a one-page project summary", detail: "Say what you'll do, who it serves, and what it costs. Ask someone you trust to review it before you write the full application." },
         { title: "Build a simple budget", detail: "List every cost with a source. Funders trust a clear, honest budget more than a big one." }
       ],
       "Archival and field work": [
@@ -143,7 +142,7 @@
       ],
       "Auditions and portfolio": [
         { title: "Choose repertoire that shows your strengths", detail: "Pick pieces you can play well under pressure, not just the hardest ones you know." },
-        { title: "Record a mock audition", detail: "Film yourself start to finish, then review it with a mentor for one or two clear fixes." },
+        { title: "Record a mock audition", detail: "Film yourself start to finish, then review it with a teacher or friend for one or two clear fixes." },
         { title: "Gather your materials early", detail: "Bio, repertoire list, recordings and references. Keep them updated in one folder." }
       ],
       "Starting a GMI chapter": [
@@ -152,26 +151,18 @@
         { title: "Pick one first project", detail: "Start with something small and real, like lessons for local students or a community concert, then grow from there." }
       ]
     }[goal] || [];
-    var mentorRole = {
-      "Performance": "Performance mentor", "Ethnomusicology": "Ethnomusicology mentor", "Composition": "Composition mentor",
-      "Music education": "Music education mentor", "Music business and technology": "Music industry mentor"
-    }[cat] || "GMI mentor";
     var resources = [{ label: "How GMI works", href: "how.html" }];
     if (goal === "Archival and field work") resources.unshift({ label: "The Nepal Sarangi Documentation Project", href: "nepal.html" });
     if (goal === "Starting a GMI chapter") resources.unshift({ label: "GMI's team and founding chapter", href: "team.html" });
     if (goal === "Grant writing" || goal === "Archival and field work") resources.push({ label: "Apply to the 2027 Nepal cohort", href: "apply.html" });
-    resources.push({ label: "Ask GMI for a mentor match", href: "index.html#contact" });
+    resources.push({ label: "Join GMI", href: "join.html" });
     return {
       text: "Here is a starting roadmap for a " + level.toLowerCase() + " student in " + cat.toLowerCase() + " focused on " + goal.toLowerCase() + ".",
       roadmap: {
         title: goal + " roadmap",
-        summary: "Three steps to start with. A GMI mentor can help you adjust them to your situation.",
+        summary: "Three steps to start with. Adjust them to fit your situation.",
         steps: steps
       },
-      mentors: [
-        { name: mentorRole, role: "Matched by GMI · name shared after intake", initials: initialsOf(mentorRole) },
-        { name: "Peer mentor", role: "A GMI student a few steps ahead of you", initials: "PM" }
-      ],
       resources: resources
     };
   }
@@ -230,7 +221,7 @@
       citations: src("reading rhythm")
     };
     if (has(q, ["hurt", "pain", "wrist", "injur"])) return {
-      text: "Pain is a signal to stop and rest, not to push through. Please tell a parent or guardian and your GMI mentor. If it keeps hurting, a doctor should check it.\n\nI've let GMI staff know so someone can follow up with you."
+      text: "Pain is a signal to stop and rest, not to push through. Please tell a parent or guardian. If it keeps hurting, a doctor should check it.\n\nI've let GMI staff know so someone can follow up with you."
     };
     return {
       text: "Good question. In the full version I'll answer from GMI's masterclasses and link the exact lesson. For this preview, try asking about rudiments, nerves, rhythm or a practice plan."
@@ -270,7 +261,7 @@
         links: [{ label: "See GMI's goals for the next 12 months", href: "partners.html" }]
       };
       if (has(q, ["impact", "measure"])) return {
-        text: "GMI plans to measure impact by what changes for students. That means how many get regular access to expert teaching and a mentor, whether they reach the goals they set, and whether they find instruments, teachers and opportunities they didn't have before.",
+        text: "GMI plans to measure impact by what changes for students. That means how many get regular access to expert teaching, whether they take part as members, whether they reach the goals they set, and whether they find instruments, teachers and opportunities they didn't have before.",
         links: [{ label: "For partners and investors", href: "partners.html" }]
       };
       return {
@@ -286,9 +277,9 @@
       text: "Young musicians can apply to GMI with a parent or guardian. Beginners are welcome. Financial support is available for students who can demonstrate financial need.",
       links: [{ label: "Apply as a student", href: "join.html" }]
     };
-    if (has(q, ["mentor", "roadmap", "advice", "career"])) return {
-      text: "Yes. Every GMI student is matched with a trained volunteer mentor who helps them find what they need next, like an instrument, a teacher or college advice. You can also try the Mentorship Advisor on the home page for a starting roadmap.",
-      links: [{ label: "Open the Mentorship Advisor", href: "index.html#mentorship" }]
+    if (has(q, ["member", "roadmap", "advice", "career"])) return {
+      text: "Every GMI student is a member of the organization and takes part in its work, like concerts, projects and programs. You can also try the roadmap preview on the home page for some first steps.",
+      links: [{ label: "Open the roadmap preview", href: "index.html#roadmap" }]
     };
     if (has(q, ["nepal", "sarangi", "gandharva"])) return {
       text: "GMI's first field project is the Sarangi Documentation Project in Nepal, with The Initiatives Foundation. The goal is the first thorough documentary and written record of the Gandharva sarangi storytelling tradition, made on the community's terms.",
@@ -303,7 +294,7 @@
       links: [{ label: "Go to the contact form", href: "index.html#contact" }]
     };
     return {
-      text: "I'm still a preview, so I can best help with joining GMI, mentorship, the Nepal project, and GMI's governance and growth plans. Try one of the suggestions below, or contact the team directly.",
+      text: "I'm still a preview, so I can best help with joining GMI, membership, the Nepal project, and GMI's governance and growth plans. Try one of the suggestions below, or contact the team directly.",
       links: [{ label: "Contact GMI", href: "index.html#contact" }]
     };
   }
@@ -341,23 +332,23 @@
       : null;
   }
 
-  /* ---------------- 1. Mentorship advisor ---------------- */
-  function initMentorAdvisor() {
-    var form = document.getElementById("mentor-form");
+  /* ---------------- 1. Roadmap preview ---------------- */
+  function initRoadmap() {
+    var form = document.getElementById("roadmap-form");
     if (!form) return;
-    var out = document.getElementById("mentor-output");
+    var out = document.getElementById("roadmap-output");
     var btn = form.querySelector("[type=submit]");
 
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
       var params = {
-        task: "mentorship-roadmap",
+        task: "roadmap",
         category: form.elements.category.value,
         level: form.elements.level.value,
         goal: form.elements.goal.value,
         notes: form.elements.notes.value.trim().slice(0, 500)
       };
-      var prompt = "Create a mentorship roadmap for a " + params.level + " student in " + params.category +
+      var prompt = "Create a music roadmap for a " + params.level + " student in " + params.category +
         " whose primary goal is " + params.goal + "." + (params.notes ? " Extra context: " + params.notes : "");
 
       btn.disabled = true;
@@ -388,31 +379,21 @@
         return el("li", null, [el("div", null, [el("strong", { text: s.title }), el("span", { text: s.detail })])]);
       })) : null
     ]);
-    if (res.mentors.length) {
-      wrap.appendChild(el("p", { class: "ai-subhead", text: "Suggested mentors" }));
-      wrap.appendChild(el("div", { class: "mentor-list" }, res.mentors.map(function (m, i) {
-        var colors = ["background:var(--sun);color:var(--navy-deep)", "background:var(--land);color:#fff", "background:var(--sea);color:#fff"];
-        return el("div", { class: "mentor-chip" }, [
-          el("div", { class: "avatar", style: colors[i % 3], "aria-hidden": "true", text: m.initials || initialsOf(m.name) }),
-          el("div", null, [el("strong", { text: m.name }), el("span", { text: m.role })])
-        ]);
-      })));
-    }
     if (res.resources.length) {
       wrap.appendChild(el("p", { class: "ai-subhead", text: "GMI resources" }));
       wrap.appendChild(linkList(res.resources));
     }
     var again = el("button", { type: "button", class: "btn ghost", text: "Start over" });
     again.addEventListener("click", function () {
-      var out = document.getElementById("mentor-output");
+      var out = document.getElementById("roadmap-output");
       out.replaceChildren(el("p", { class: "ai-note", text: "Choose your details and generate a new roadmap." }));
       document.getElementById("m-category").focus();
     });
-    var match = el("a", { class: "btn", href: "#contact", text: "Request a mentor match" });
+    var match = el("a", { class: "btn", href: "#contact", text: "Ask about joining GMI" });
     match.addEventListener("click", function () {
       var topic = document.getElementById("f-topic"), msg = document.getElementById("f-msg");
       if (topic) for (var i = 0; i < topic.options.length; i++) if (topic.options[i].text === "Joining GMI") topic.selectedIndex = i;
-      if (msg && !msg.value) msg.value = "I'd like a mentor match. I'm a " + params.level.toLowerCase() + " student in " + params.category.toLowerCase() + ", focused on " + params.goal.toLowerCase() + ".";
+      if (msg && !msg.value) msg.value = "I'd like to join GMI. I'm " + (/^[aeiou]/i.test(params.level) ? "an " : "a ") + params.level.toLowerCase() + " student in " + params.category.toLowerCase() + ", focused on " + params.goal.toLowerCase() + ".";
     });
     wrap.appendChild(el("div", { class: "ai-actions" }, [match, again]));
     var note = mockNote(res); if (note) wrap.appendChild(note);
@@ -481,7 +462,7 @@
 
   /* ---------------- 3. Floating drawer ---------------- */
   var QUICK = {
-    student: ["How do I apply to GMI?", "Can I get a mentor?", "What if I can't afford it?", "What does Hulili mean?"],
+    student: ["How do I apply to GMI?", "What do members do?", "What if I can't afford it?", "What does Hulili mean?"],
     board: ["What are GMI's governance goals?", "How will GMI grow?", "How will GMI measure impact?", "How can I join the board?"]
   };
 
@@ -540,7 +521,7 @@
     function greet() {
       msgs.replaceChildren();
       addMsg("bot", audience === "student"
-        ? "Aloha! I'm Hulili. I can help you join GMI, find mentorship and learn about the Nepal project. What would you like to know?"
+        ? "Aloha! I'm Hulili. I can help you join GMI, find out what members do and learn about the Nepal project. What would you like to know?"
         : "Aloha! I'm Hulili. I can share GMI's governance goals, chapter growth plans and how GMI measures impact. What would you like to know?");
     }
     function setAudience(a) {
@@ -593,7 +574,7 @@
   }
 
   /* ---------------- Boot ---------------- */
-  function boot() { initMentorAdvisor(); initArchive(); initDrawer(); }
+  function boot() { initRoadmap(); initArchive(); initDrawer(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 
