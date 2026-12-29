@@ -166,7 +166,7 @@ if (window.Portal) (function (P) {
   P.start(async function () {
     var me = await P.account();
     if (!me || me.kind !== "staff" || !me.verified) { location.replace("./#admin"); return new Promise(function () {}); }
-    P.signedIn(me.name);
+    P.signedIn(me.name); P.countRequests();
     await load();
   });
 })(window.Portal);

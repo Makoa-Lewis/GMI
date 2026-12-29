@@ -58,10 +58,29 @@ window.Portal = (function () {
 
   /* The menu. A chapter's President sees only My GMI and New members, and other chapter accounts need no menu. */
   function menu(me) {
-    if (me.kind === "staff") { $("tag").textContent = "Admin"; $("tabs").hidden = false; return; }
+    if (me.kind === "staff") { $("tag").textContent = "Admin"; $("tabs").hidden = false; countRequests(); return; }
     if (me.role !== "president") return;
     $("tabs").querySelectorAll('a[href="admin.html"], a[href="chapters.html"], a[href="requests.html"]').forEach(function (a) { a.remove(); });
     $("tabs").hidden = false;
+  }
+
+  /* The number next to Contact Requests: how many are still waiting to be sorted. */
+  function showCount(n) {
+    var link = document.querySelector('.tabs a[href="requests.html"]'), badge = link.querySelector(".count");
+    if (!badge) { badge = document.createElement("span"); badge.className = "count"; link.append(badge); }
+    badge.hidden = !n;
+    badge.textContent = n > 99 ? "99+" : n;
+    link.setAttribute("aria-label", "Contact Requests" + (n ? ", " + n + " new" : ""));
+  }
+  async function countRequests() {
+    async function look() {
+      try {
+        var r = await db.from("contact_requests").select("id", { count: "exact", head: true }).eq("place", "new");
+        if (!r.error) showCount(r.count);
+      } catch (e) { /* the page works without the number */ }
+    }
+    window.addEventListener("focus", look); // catch up when they come back to this tab
+    await look();
   }
 
   /* Shows the page's content, or a plain message if the first load failed. */
@@ -73,6 +92,6 @@ window.Portal = (function () {
     });
   }
 
-  return { $: $, db: db, status: status, onSubmit: onSubmit, account: account, call: call, signedIn: signedIn, menu: menu, start: start,
+  return { $: $, db: db, status: status, onSubmit: onSubmit, account: account, call: call, signedIn: signedIn, menu: menu, countRequests: countRequests, showCount: showCount, start: start,
            digits: function (v) { return v.replace(/\D/g, ""); } };
 })();

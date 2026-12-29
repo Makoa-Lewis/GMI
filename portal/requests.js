@@ -109,6 +109,7 @@ if (window.Portal) (function (P) {
   });
 
   function draw() {
+    P.showCount(people.filter(function (p) { return p.place === "new"; }).length);
     $("show").replaceChildren();
     PLACES.forEach(function (k) {
       var n = people.filter(function (p) { return p.place === k[0]; }).length;
