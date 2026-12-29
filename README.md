@@ -46,7 +46,7 @@ The pages are in `portal/`. Accounts and data live in Supabase, never in this re
 - Accounts: **Admin** is Big GMI (`staff`), **Chapter** is a local chapter's team (`team`, added by an admin), **Student** is anyone not in a chapter (`students`, own sign-up). The rules for who can give tasks to whom are in the database function `can_give`
 - `supabase/migrations/` the database and its access rules · `supabase/functions/` sign-ups, invites, emails and parent permission · `supabase/config.toml` login settings · `supabase/templates/` login emails
 
-The Supabase project is `gmi-portal` (`dmxeapehjtkcwfvnqyle`). The database and the first three functions are already set up there. The chapters step (`20261229060000_team_and_tasks.sql`, the `admin-team` function and an updated `student-signup`) has to be added there before its pages go live. If `portal/config.js` is emptied, the portal says that logins aren't open yet.
+The Supabase project is `gmi-portal` (`dmxeapehjtkcwfvnqyle`). The database and all four functions are already set up there. If `portal/config.js` is emptied, the portal says that logins aren't open yet.
 
 ### Turning it on
 
