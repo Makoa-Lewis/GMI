@@ -254,7 +254,7 @@ a.team-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px -16px rgba(1
 .home-hero{padding-block:clamp(36px,5vw,64px) clamp(48px,6vw,80px);text-align:center}
 .home-hero .wrap{display:flex;flex-direction:column;align-items:center;gap:22px}
 .home-hero .hero-mark{width:170px}
-.home-hero h1{font-size:clamp(30px,3.6vw,44px);max-width:20ch}
+.home-hero h1{font-size:clamp(30px,3.6vw,44px);max-width:24ch}
 .home-hero h1 em{font-style:normal;background:linear-gradient(transparent 68%,rgba(242,194,48,.55) 68%)}
 .home-hero .lede{max-width:52ch}
 .home-hero .hero-actions{justify-content:center}
