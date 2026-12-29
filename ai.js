@@ -181,8 +181,8 @@
     if (has(q, ["sarangi", "gandharva", "gaine", "instrument", "tradition"])) return {
       text: "The sarangi is a bowed string instrument, carved by hand from a single block of wood. For generations, Gandharva musicians traveled from village to village singing ballads, news and stories, which made them Nepal's news carriers and oral historians.\n\nThe tradition belongs to the Gandharva community, who have kept it alive, often in the face of caste discrimination. Today it is both thriving and changing. Younger players carry it onto stages worldwide, while in rural communities much of the older repertoire lives in memory and performance.",
       references: [
-        { type: "audio", title: "Village ballad recordings", detail: "Field recordings with Gandharva musicians and families", status: "Planned for 2027 fieldwork" },
-        { type: "doc", title: "Song notes and translations", detail: "Lyrics, context and meaning, reviewed with the community", status: "Planned for 2027 fieldwork" }
+        { type: "audio", title: "Village ballad recordings", detail: "Field recordings with Gandharva musicians and families", status: "Planned for 2027 research" },
+        { type: "doc", title: "Song notes and translations", detail: "Lyrics, context and meaning, reviewed with the community", status: "Planned for 2027 research" }
       ],
       citations: [{ label: "GMI Nepal project page", href: "nepal.html" }, { label: "Project Sarangi", href: "https://projectsarangi.com" }]
     };
@@ -190,22 +190,22 @@
       text: "GMI documents oral histories alongside the people who carry them, on the community's terms. With The Initiatives Foundation, the team plans to ask for consent before any recording, record performances and interviews in audio, video and writing, and return copies of the recordings to the Gandharva community.\n\nEvery file is logged with who, where, when and context so the archive stays useful for future generations.",
       references: [
         { type: "doc", title: "Consent and community protocol", detail: "Guided by The Initiatives Foundation", status: "In development" },
-        { type: "audio", title: "Interviews with musicians and elders", detail: "Audio and video, with written transcripts", status: "Planned for 2027 fieldwork" }
+        { type: "audio", title: "Interviews with musicians and elders", detail: "Audio and video, with written transcripts", status: "Planned for 2027 research" }
       ],
       citations: [{ label: "GMI Nepal project page", href: "nepal.html" }]
     };
     if (has(q, ["women", "gender", "female"])) return {
       text: "Historically, Gandharva music was mostly performed by men, who traveled to perform while women often held household roles. Sons learned the sarangi and songs by traveling with their fathers.\n\nThe project plans to explore the role of women in Gandharva households, how their experiences differ from male musicians', and how these roles are changing across generations.",
-      references: [{ type: "audio", title: "Conversations with Gandharva women", detail: "Interviews planned with consent", status: "Planned for 2027 fieldwork" }],
+      references: [{ type: "audio", title: "Conversations with Gandharva women", detail: "Interviews planned with consent", status: "Planned for 2027 research" }],
       citations: [{ label: "GMI Nepal project page", href: "nepal.html" }]
     };
     if (has(q, ["when", "where", "fieldwork", "trip", "join", "cohort"])) return {
-      text: "Fieldwork in Nepal is planned for early May to mid-June 2027, with a cohort of students from many schools and fields. Applications are due March 1, 2027, and needs-based funding is available.",
+      text: "The project runs over two summers. The First Cohort, students from many schools and fields, goes to Nepal to research from early May to mid-June 2027. The documentary and finished archive are planned for summer 2028. Applications are due March 1, 2027, and needs-based funding is available.",
       references: [],
       citations: [{ label: "Apply to the cohort", href: "apply.html" }, { label: "GMI Nepal project page", href: "nepal.html" }]
     };
     return {
-      text: "That is a great question for the archive. The GMI archive will grow after the 2027 fieldwork in Nepal, so many answers are still being gathered. For now, try asking about the sarangi, the Gandharva tradition, or how GMI documents oral histories.",
+      text: "That is a great question for the archive. The GMI archive will grow after the 2027 research in Nepal, so many answers are still being gathered. For now, try asking about the sarangi, the Gandharva tradition, or how GMI documents oral histories.",
       references: [],
       citations: [{ label: "GMI Nepal project page", href: "nepal.html" }]
     };
@@ -279,7 +279,7 @@
       };
     }
     if (has(q, ["cohort", "nepal trip"])) return {
-      text: "College students from any school or field can apply to the 2027 Nepal cohort. Applications are due March 1, 2027, and needs-based funding is available.",
+      text: "College students from any school or field can apply to the 2027 Nepal cohort, which is focused on research. Applications are due March 1, 2027, and needs-based funding is available.",
       links: [{ label: "Nepal cohort application", href: "apply.html" }]
     };
     if (has(q, ["apply", "join", "sign up", "cost", "price", "afford", "pay"])) return {
