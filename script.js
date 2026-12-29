@@ -161,7 +161,7 @@
 
 /* social links: add ["Instagram","https://..."] here and it shows in every footer. Empty shows nothing. */
 (function(){
-  var social=[];
+  var social=[["Instagram","https://www.instagram.com/globalmusic.initiative/"]];
   var box=document.querySelector(".foot > div");
   if(!box||!social.length)return;
   var row=document.createElement("nav");
