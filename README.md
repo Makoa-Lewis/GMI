@@ -42,7 +42,7 @@ Set `mockFallback: false` once the model is live if you'd rather show an error t
 The pages are in `portal/`. Accounts and data live in Supabase, never in this repository, which is public.
 
 - `portal/index.html` log in and create an account · `student.html` student's page · `admin.html` student list and invites · `permission.html` a parent's private link · `reset.html` admin password reset
-- `portal/chapters.html` admins add chapters, committees and people · `portal/members.html` new members, reported by a chapter's President and approved by an admin · `portal/requests.html` contact requests · `portal/tasks.html` My GMI, the task board for admins and chapter accounts
+- `portal/chapters.html` admins add chapters, committees and people · `portal/members.html` new members, reported by a chapter's President and approved by an admin · `portal/requests.html` contact requests · `portal/news.html` news for students · `portal/tasks.html` My GMI, the task board for admins and chapter accounts
 - Accounts: **Admin** is Big GMI (`staff`), **Chapter** is a local chapter's team (`team`, added by an admin), **Student** is anyone not in a chapter (`students`, own sign-up). The rules for who can give tasks to whom are in the database function `can_give`
 - `supabase/migrations/` the database and its access rules · `supabase/functions/` sign-ups, invites, emails and parent permission · `supabase/config.toml` login settings · `supabase/templates/` login emails
 

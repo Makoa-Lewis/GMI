@@ -24,7 +24,7 @@
     <span class="portal-tag">Admin</span>
     <div class="who" id="who" hidden><span id="who-name"></span><button class="linkish" id="log-out" type="button">Log out</button></div>
   </div>
-  <div class="wrap tabs"><nav aria-label="Admin pages"><a href="admin.html" aria-current="page">Students</a><a href="tasks.html">My GMI</a><a href="chapters.html">Chapters</a><a href="members.html">New members</a><a href="requests.html">Contact Requests</a></nav></div>
+  <div class="wrap tabs"><nav aria-label="Admin pages"><a href="admin.html" aria-current="page">Students</a><a href="news.html">News</a><a href="tasks.html">My GMI</a><a href="chapters.html">Chapters</a><a href="members.html">New members</a><a href="requests.html">Contact Requests</a></nav></div>
 </header>
 <main class="wrap portal-page">
 <noscript><p>The portal needs JavaScript turned on.</p></noscript>
@@ -34,6 +34,12 @@
   <p class="sub">See who has an account and whether a parent has given permission. Students can sign up on their own, or you can invite them.</p>
   <div class="pcard table-box"><table><thead><tr><th scope="col">Student</th><th scope="col">Age group</th><th scope="col">Instrument</th><th scope="col">Parent permission</th><th scope="col">Account</th><th scope="col">Actions</th></tr></thead><tbody id="rows"></tbody></table><p id="empty" hidden>No students yet.</p></div>
   <p class="form-status" id="list-status" role="status"></p>
+  <section class="group">
+    <h2>Practice and contacts</h2>
+    <p class="sub">Only a President or chair with a cleared background check can be a contact. Change that on the <a href="chapters.html">Chapters</a> page.</p>
+    <div class="pcard table-box"><table><thead><tr><th scope="col">Student</th><th scope="col">Last 7 days</th><th scope="col">Last practice</th><th scope="col">Goals</th><th scope="col">Contact</th></tr></thead><tbody id="care"></tbody></table><p id="care-empty" hidden>Students show up here once their account is open.</p></div>
+    <p class="form-status" id="care-status" role="status"></p>
+  </section>
   <section class="invite">
     <h2>Invite a student</h2>
     <form id="invite-form">

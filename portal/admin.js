@@ -77,10 +77,53 @@ if (window.Portal) (function (P) {
     return tr;
   }
 
+  /* What each student is doing, and who their contact is. */
+  function care(s, helpers) {
+    var tr = el("tr"), name = el("td"), did = el("td"), last = el("td"), who = el("td"), week = new Date(Date.now() - 6 * 864e5);
+    var from = week.getFullYear() + "-" + String(week.getMonth() + 1).padStart(2, "0") + "-" + String(week.getDate()).padStart(2, "0");
+    var minutes = s.practice.reduce(function (n, p) { return n + (p.day >= from ? p.minutes : 0); }, 0);
+    var latest = s.practice.slice().sort(function (a, b) { return a.day + a.created_at < b.day + b.created_at ? 1 : -1; });
+    name.append(el("strong", s.first_name), el("small", s.instrument || "No instrument yet"));
+    did.append(el("strong", minutes + " min"), el("small", "Weekly goal " + s.weekly_minutes));
+    function day(p) { return new Date(p.day + "T12:00").toLocaleDateString(undefined, { month: "short", day: "numeric" }); }
+    if (latest.length) {
+      var more = el("details");
+      more.append(el("summary", "Read their log"));
+      latest.slice(0, 30).forEach(function (p) { more.append(el("p", [day(p) + ", " + p.minutes + " min", p.focus, p.note].filter(Boolean).join(". "))); });
+      last.append(day(latest[0]), el("small", latest[0].focus), more);
+    } else last.textContent = "Not yet";
+    var aims = el("td", s.goals.filter(function (g) { return g.done; }).length + " of " + s.goals.length + " done");
+    s.goals.forEach(function (g) { aims.append(el("small", (g.done ? "✓ " : "") + g.title)); });
+    var pick = el("select"), asking = s.contact_id && !s.contact_ok;
+    pick.setAttribute("aria-label", "Contact for " + s.first_name);
+    pick.add(new Option("Nobody yet", ""));
+    helpers.forEach(function (h) { pick.add(new Option(h.first_name + ", " + h.chapters.name, h.id, false, h.id === s.contact_id)); });
+    async function set(values, message) {
+      try { await must(db.from("students").update(values).eq("id", s.id)); await list(); P.status($("care-status"), message, true); }
+      catch (e) { await list(); P.status($("care-status"), "That didn't work. Please try again.", false); }
+    }
+    pick.addEventListener("change", function () {
+      pick.disabled = true;
+      set({ contact_id: pick.value || null, contact_ok: !!pick.value }, pick.value ? pick.selectedOptions[0].text + " is now " + s.first_name + "'s contact. Please let them know." : s.first_name + " has no contact now.");
+    });
+    if (asking) {
+      var yes = el("button", "Approve", "linkish dark");
+      yes.type = "button";
+      yes.addEventListener("click", function () { yes.disabled = true; set({ contact_ok: true }, "Approved. Please let " + pick.selectedOptions[0].text + " know."); });
+      who.append(pill(s.first_name + " asked for this person", "y"), pick, yes);
+    } else who.append(pick);
+    [name, did, last, aims, who].forEach(function (td) { tr.append(td); });
+    return tr;
+  }
+
   async function list() {
-    var r = await must(db.from("students").select("id, first_name, email, age_group, instrument, status, made_by, permissions(guardian_name, guardian_email, portal_ok, recordings_ok, sent_at)").order("created_at"));
+    var r = await must(db.from("students").select("id, first_name, email, age_group, instrument, status, made_by, permissions(guardian_name, guardian_email, portal_ok, recordings_ok, sent_at), weekly_minutes, contact_id, contact_ok, practice(day, minutes, focus, note, created_at), goals(title, done)").order("created_at"));
+    var helpers = await must(db.from("team").select("id, first_name, chapters(name)").eq("background", "cleared").in("role", ["president", "chair"]).order("first_name"));
     $("rows").replaceChildren.apply($("rows"), r.data.map(row));
     $("empty").hidden = r.data.length > 0;
+    var open = r.data.filter(function (s) { return s.status === "active"; });
+    $("care").replaceChildren.apply($("care"), open.map(function (s) { return care(s, helpers.data); }));
+    $("care-empty").hidden = open.length > 0;
   }
 
   function ageChanged() {
