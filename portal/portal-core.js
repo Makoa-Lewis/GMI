@@ -60,7 +60,7 @@ window.Portal = (function () {
   function menu(me) {
     if (me.kind === "staff") { $("tag").textContent = "Admin"; $("tabs").hidden = false; countRequests(); return; }
     if (me.role !== "president") return;
-    $("tabs").querySelectorAll('a[href="admin.html"], a[href="chapters.html"], a[href="requests.html"]').forEach(function (a) { a.remove(); });
+    $("tabs").querySelectorAll('a[href="admin.html"], a[href="chapters.html"], a[href="requests.html"], a[href="news.html"]').forEach(function (a) { a.remove(); });
     $("tabs").hidden = false;
   }
 
@@ -83,6 +83,18 @@ window.Portal = (function () {
     await look();
   }
 
+  /* One post, as students and admins both see it. */
+  function newsCard(n) {
+    var c = document.createElement("article"), add = function (tag, text) { var e = document.createElement(tag); e.textContent = text; c.append(e); return e; };
+    c.className = "task request";
+    add("small", (n.event_at ? "Event" : "News") + ", posted " + new Date(n.created_at).toLocaleDateString(undefined, { month: "short", day: "numeric" }));
+    add("h2", n.title);
+    if (n.event_at) add("strong", new Date(n.event_at).toLocaleString(undefined, { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }) + (n.place ? ", " + n.place : ""));
+    else if (n.place) add("strong", n.place);
+    if (n.body) add("p", n.body).className = "words";
+    return c;
+  }
+
   /* Shows the page's content, or a plain message if the first load failed. */
   function start(work) {
     work().then(function () { $("app").hidden = false; }, function () {
@@ -92,6 +104,6 @@ window.Portal = (function () {
     });
   }
 
-  return { $: $, db: db, status: status, onSubmit: onSubmit, account: account, call: call, signedIn: signedIn, menu: menu, countRequests: countRequests, showCount: showCount, start: start,
+  return { $: $, db: db, status: status, onSubmit: onSubmit, account: account, call: call, signedIn: signedIn, menu: menu, countRequests: countRequests, showCount: showCount, newsCard: newsCard, start: start,
            digits: function (v) { return v.replace(/\D/g, ""); } };
 })();

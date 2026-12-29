@@ -24,16 +24,59 @@
     <span class="portal-tag">Student</span>
     <div class="who" id="who" hidden><span id="who-name"></span><button class="linkish" id="log-out" type="button">Log out</button></div>
   </div>
+  <div class="wrap tabs" id="tabs" hidden><nav aria-label="Student pages"><a href="#home">Home</a><a href="#practice">Practice</a><a href="#contact">My Contact</a><a href="#news">News and events</a><a href="#account">My account</a></nav></div>
 </header>
 <main class="wrap portal-page">
 <noscript><p>The portal needs JavaScript turned on.</p></noscript>
 <p class="notice-box" id="closed" hidden><strong>Logins aren't open yet.</strong> Please check back soon, or write to <a href="mailto:info@globalmusicinitiative.org">info@globalmusicinitiative.org</a>.</p>
 <div id="app" hidden>
-  <section id="open" hidden>
+  <p class="form-status" id="page-status" role="status"></p>
+  <section id="home" class="page" hidden>
     <h1 id="hello"></h1>
-    <p class="notice-box"><strong>Just so you know:</strong> Hulili is an AI, not a person, and GMI staff can review chats to keep everyone safe. Please don't share private details like your address, phone number or school.</p>
-    <div class="pcard"><h2>Hulili is coming here next</h2><p>Soon you'll be able to ask Hulili your music questions, log your practice and watch lessons on this page.</p></div>
-    <div class="pcard"><h2>Your account</h2><dl class="facts" id="facts"></dl></div>
+    <div class="cards">
+      <div class="pcard big"><h2>This week</h2><p class="figure" id="week-total"></p><div class="week" id="week" role="img"></div><div class="buttons"><a class="btn" href="#practice">Practice now</a></div></div>
+      <div class="pcard"><h2>My goals</h2><ul class="my-goals" id="goals"></ul><form class="mini-form" id="goal-form"><div class="field"><label for="g-title">Add a goal</label><input id="g-title" required maxlength="120" autocomplete="off" placeholder="Learn a new groove"></div><button class="btn ghost" type="submit">Add</button><p class="form-status" role="status"></p></form></div>
+      <div class="pcard"><h2>Latest news</h2><div id="home-news"></div></div>
+      <div class="pcard"><h2>My Contact</h2><div id="home-contact"></div></div>
+    </div>
+    <p class="notice-box"><strong>Coming later:</strong> Hulili, GMI's AI music coach, and lessons from real musicians.</p>
+  </section>
+  <section id="practice" class="page" hidden>
+    <h1>Practice</h1>
+    <div class="cards">
+      <div class="pcard"><h2>Timer</h2><p class="figure clock" id="clock" role="timer">0:00</p><div class="buttons"><button class="btn" id="go" type="button">Start</button><button class="btn ghost" id="finish" type="button" hidden>Finish and log it</button><button class="linkish dark" id="reset" type="button" hidden>Clear</button></div></div>
+      <div class="pcard"><h2>Metronome</h2><p class="figure"><span id="bpm-now">80</span> <small>beats a minute</small></p><label class="range">Speed<input id="bpm" type="range" min="40" max="208" value="80"></label><label class="range">Beats in a bar<select id="beats"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option></select></label><button class="btn" id="tick" type="button" aria-pressed="false">Start</button></div>
+    </div>
+    <div class="pcard"><h2>Log your practice</h2>
+      <form id="log-form">
+        <div class="form-row">
+          <div class="field"><label for="l-day">Day</label><input id="l-day" type="date" required></div>
+          <div class="field"><label for="l-min">Minutes</label><input id="l-min" type="number" min="1" max="600" required inputmode="numeric"></div>
+          <div class="field"><label for="l-focus">What you worked on</label><input id="l-focus" maxlength="80" autocomplete="off" placeholder="Paradiddles, a song, scales"></div>
+        </div>
+        <div class="field"><label for="l-note">How it went <span class="opt">(optional)</span></label><textarea id="l-note" rows="2" maxlength="300"></textarea></div>
+        <p class="hint">GMI staff can read this. Please leave out private details like your address, phone number or school.</p>
+        <button class="btn" type="submit">Save practice</button>
+        <p class="form-status" role="status"></p>
+      </form>
+    </div>
+    <div class="pcard"><h2>Past practice</h2><ul class="log" id="log"></ul></div>
+  </section>
+  <section id="contact" class="page" hidden><h1>My Contact</h1><p class="sub">A real person from GMI who can help you along the way.</p><div id="contact-box" class="stack"></div></section>
+  <section id="news" class="page" hidden><h1>News and events</h1><div id="news-list" class="requests"></div></section>
+  <section id="account" class="page" hidden>
+    <h1>My account</h1>
+    <div class="pcard"><h2>My music</h2>
+      <form id="settings-form">
+        <div class="form-row">
+          <div class="field"><label for="s-instrument">Instrument</label><input id="s-instrument" maxlength="60" autocomplete="off"></div>
+          <div class="field"><label for="s-goal">Minutes I want to practice each week</label><input id="s-goal" type="number" min="10" max="1500" required inputmode="numeric"></div>
+        </div>
+        <button class="btn" type="submit">Save</button>
+        <p class="form-status" role="status"></p>
+      </form>
+    </div>
+    <div class="pcard"><h2>What GMI knows</h2><dl class="facts" id="facts"></dl><p>GMI also keeps your email, your practice log and your goals, and your parent or guardian's name and email if you're under 18.</p><p>Want something corrected or deleted? Write to <a href="mailto:info@globalmusicinitiative.org">info@globalmusicinitiative.org</a>. <a href="/privacy.html">Read how GMI looks after your information</a>.</p></div>
   </section>
   <section id="waiting" class="panel" hidden>
     <h1>Almost there!</h1>

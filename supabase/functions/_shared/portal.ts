@@ -6,7 +6,7 @@ const env = (name: string) => Deno.env.get(name) ?? "";
 export const SITE_URL = env("SITE_URL") || "https://globalmusicinitiative.org";
 export const CONTACT = "info@globalmusicinitiative.org";
 // Change this whenever the wording a parent agrees to changes.
-export const NOTICE_VERSION = "2026-12-28";
+export const NOTICE_VERSION = "2026-12-29";
 
 /** The key that can bypass the access rules. It exists only on the server. */
 function secretKey(): string {
