@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css?v=202611011300">
 <link rel="stylesheet" href="ai.css?v=202611011300">
-<link rel="stylesheet" href="v2.css?v=202612290510">
+<link rel="stylesheet" href="v2.css?v=202612290540">
 </head>
 <body>
 <header class="site-header" id="top">
@@ -56,15 +56,18 @@
       <div class="welcome">
         <div class="welcome-card login">
           <h2>Welcome back</h2>
-          <p>Students log in with a code sent to their email.</p>
-          <a class="btn sun" href="portal/">Student log in</a>
-          <p class="small"><a href="portal/#new">Create an account</a><a href="portal/#admin">Staff log in</a></p>
+          <p>Choose how you log in.</p>
+          <div class="login-pair">
+            <a class="btn sun" href="portal/">Student log in</a>
+            <a class="btn sun" href="portal/#admin">Admin log in</a>
+          </div>
+          <p class="small"><a href="portal/#new">Create a student account</a></p>
         </div>
         <div class="welcome-card">
           <h2>New to GMI?</h2>
           <p>Tell us what you play and what you need.</p>
           <a class="btn" href="join.html">Apply as a student</a>
-          <p class="small"><a href="how.html">See how it works</a></p>
+          <p class="small"><a href="chapters.html">Find a chapter or cohort</a><a href="how.html">See how it works</a></p>
         </div>
       </div>
     </div>
@@ -202,6 +205,7 @@
         <li><a href="makoa.html">Founder</a></li>
         <li><a href="nepal.html">Nepal Project</a></li>
         <li><a href="team.html">Team</a></li>
+        <li><a href="chapters.html">Chapters and cohorts</a></li>
         <li><a href="network.html">Hubs and partners</a></li>
         <li><a href="partners.html">Sponsors and investors</a></li>
         <li><a href="join.html">Apply as a student</a></li>
@@ -216,7 +220,7 @@
   </div>
 </footer>
 
-<script src="script.js?v=202611011300"></script>
+<script src="script.js?v=202612290540"></script>
 <script>
 /* links to #mentorship open the Hulili preview */
 (function(){var d=document.getElementById("mentorship");function o(){if(location.hash==="#mentorship"){d.open=true;d.scrollIntoView()}}addEventListener("hashchange",o);o()})();

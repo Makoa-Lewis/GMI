@@ -130,3 +130,31 @@
     });
   });
 })();
+
+/* expandable sidebar: one list of pages, added to every page with the site header */
+(function(){
+  var nav=document.querySelector(".site-header .nav");
+  if(!nav||!window.HTMLDialogElement)return;
+  var groups=[
+    ["About GMI",[["Home","index.html"],["How it works","how.html"],["Founder","makoa.html"],["Team","team.html"]]],
+    ["Our work",[["Nepal Project","nepal.html"],["Chapters and cohorts","chapters.html"],["Hubs and partners","network.html"],["Try the Hulili preview","index.html#mentorship"]]],
+    ["Get involved",[["Apply as a student","join.html"],["Become a mentor","mentor.html"],["2027 Nepal cohort","apply.html"],["Sponsors and investors","partners.html"],["Contact","index.html#contact"]]],
+    ["Log in",[["Student log in","portal/"],["Admin log in","portal/#admin"]]]
+  ];
+  var here=location.pathname.split("/").pop()||"index.html";
+  if(!/\./.test(here))here+=".html";
+  var bar=document.createElement("dialog");
+  bar.className="side";bar.id="side";bar.setAttribute("aria-label","Explore the site");
+  bar.innerHTML='<div class="side-top"><strong>Explore GMI</strong><button type="button" class="side-close" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav aria-label="All pages">'+
+    groups.map(function(g){return "<h2>"+g[0]+"</h2><ul>"+g[1].map(function(l){return '<li><a href="'+l[1]+'"'+(l[1]===here?' aria-current="page"':"")+">"+l[0]+"</a></li>"}).join("")+"</ul>"}).join("")+
+    '</nav><a class="side-small" href="privacy.html">Privacy</a>';
+  document.body.appendChild(bar);
+  var open=document.createElement("button");
+  open.type="button";open.className="side-open";open.setAttribute("aria-haspopup","dialog");open.setAttribute("aria-label","Explore the site");
+  open.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  nav.insertBefore(open,nav.firstChild);
+  nav.classList.add("has-side");
+  open.addEventListener("click",function(){bar.showModal();document.documentElement.classList.add("side-lock")});
+  bar.addEventListener("close",function(){document.documentElement.classList.remove("side-lock")});
+  bar.addEventListener("click",function(e){if(e.target===bar||e.target.closest(".side-close")||e.target.closest("a"))bar.close()});
+})();
