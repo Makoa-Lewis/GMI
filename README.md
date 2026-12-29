@@ -8,7 +8,7 @@ Global Music Initiative website
 - login.html, student.html, hub.html, admin.html portal demos with sample data (portal.js). hub.html is for hub leaders and partners
 - plan.html and vanderbilt.html now redirect to partners.html and team.html
 
-- portal/ the real student and admin logins (see below). privacy.html is the privacy page, still a draft
+- portal/ the real student and admin logins (see below). privacy.html is the privacy page. login.html links to both the real logins and the demos
 
 Styles are styles.css, ai.css and v2.css. Forms send through formsubmit.co to info@globalmusicinitiative.org.
 
