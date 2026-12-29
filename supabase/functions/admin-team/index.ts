@@ -1,4 +1,5 @@
-// Admin only: add someone to a chapter's team, send their welcome again, or remove them.
+// Admin only: add someone to a chapter's team, approve a new member a President reported,
+// send a welcome again, or remove someone.
 // A chapter account never gives access to students. The database checks that again.
 import { adminId, email, reply, sendEmail, serve, serverClient, SITE_URL, text } from "../_shared/portal.ts";
 
@@ -18,6 +19,36 @@ If you weren't expecting this, reply to this email and we'll remove you.
 
 Global Music Initiative`);
 
+type Person = { first: string; address: string; chapter: string; role: string; committee: string | null };
+
+/** Makes the login and the place on the team. Returns an error code, or whether the email went out. */
+async function addPerson(db: ReturnType<typeof serverClient>, p: Person): Promise<{ error?: string; status?: number; emailed?: boolean }> {
+  const place = await db.from("chapters").select("name").eq("id", p.chapter).maybeSingle();
+  if (!place.data) return { error: "missing_details", status: 400 };
+
+  const found = await db.rpc("server_find_login", { p_email: p.address });
+  if (found.error) return { error: "server_error", status: 500 };
+  let id = found.data as string | null, isNew = false;
+  if (id) {
+    const student = await db.from("students").select("id").eq("id", id).maybeSingle();
+    if (student.error) return { error: "server_error", status: 500 };
+    if (student.data) return { error: "student_account", status: 409 };
+  } else {
+    const made = await db.auth.admin.createUser({ email: p.address, email_confirm: true });
+    if (made.error || !made.data.user) return { error: "server_error", status: 500 };
+    id = made.data.user.id; isNew = true;
+  }
+  const added = await db.from("team").insert({
+    user_id: id, first_name: p.first, email: p.address, chapter_id: p.chapter, role: p.role, committee_id: p.committee,
+  });
+  if (added.error) {
+    if (isNew) await db.auth.admin.deleteUser(id); // leave nothing half-made
+    if (added.error.code !== "23505") return { error: "server_error", status: 500 };
+    return { error: added.error.message.includes("one_president") ? "has_president" : "already_added", status: 409 };
+  }
+  return { emailed: await welcome(p.address, p.first, place.data.name) };
+}
+
 serve(async (req, body) => {
   const admin = await adminId(req);
   if (!admin) return reply({ error: "admins_only" }, 403);
@@ -30,33 +61,24 @@ serve(async (req, body) => {
     if (!first || !address || !ROLES.includes(role) || !isId(chapter) || (needsCommittee && !isId(committee))) {
       return reply({ error: "missing_details" }, 400);
     }
-    const place = await db.from("chapters").select("name").eq("id", chapter).maybeSingle();
-    if (!place.data) return reply({ error: "missing_details" }, 400);
-
-    const found = await db.rpc("server_find_login", { p_email: address });
-    if (found.error) return reply({ error: "server_error" }, 500);
-    let id = found.data as string | null, isNew = false;
-    if (id) {
-      const student = await db.from("students").select("id").eq("id", id).maybeSingle();
-      if (student.error) return reply({ error: "server_error" }, 500);
-      if (student.data) return reply({ error: "student_account" }, 409);
-    }
     if (body.adult !== true) return reply({ error: "adult_needed" }, 400);
+    const r = await addPerson(db, { first, address, chapter, role, committee: needsCommittee ? committee : null });
+    return r.error ? reply({ error: r.error }, r.status) : reply({ ok: true, emailed: r.emailed });
+  }
 
-    if (!id) {
-      const made = await db.auth.admin.createUser({ email: address, email_confirm: true });
-      if (made.error || !made.data.user) return reply({ error: "server_error" }, 500);
-      id = made.data.user.id; isNew = true;
-    }
-    const added = await db.from("team").insert({
-      user_id: id, first_name: first, email: address, chapter_id: chapter, role, committee_id: needsCommittee ? committee : null,
-    });
-    if (added.error) {
-      if (isNew) await db.auth.admin.deleteUser(id); // leave nothing half-made
-      if (added.error.code !== "23505") return reply({ error: "server_error" }, 500);
-      return reply({ error: added.error.message.includes("one_president") ? "has_president" : "already_added" }, 409);
-    }
-    return reply({ ok: true, emailed: await welcome(address, first, place.data.name) });
+  // Someone a chapter's President reported as a new member. They start as an active member.
+  if (body.action === "approve") {
+    const prospect = text(body.prospect_id, 36);
+    if (!isId(prospect)) return reply({ error: "bad_request" }, 400);
+    const p = await db.from("prospects").select("first_name, email, chapter_id, adult").eq("id", prospect).eq("step", "reported")
+      .eq("email", email(body.email) ?? "").maybeSingle(); // only the person the admin saw on their screen
+    if (p.error) return reply({ error: "server_error" }, 500);
+    if (!p.data) return reply({ error: "not_found" }, 404);
+    if (!p.data.adult) return reply({ error: "adult_needed" }, 400);
+    const r = await addPerson(db, { first: p.data.first_name, address: p.data.email, chapter: p.data.chapter_id, role: "active", committee: null });
+    if (r.error) return reply({ error: r.error }, r.status);
+    await db.from("prospects").delete().eq("id", prospect);
+    return reply({ ok: true, emailed: r.emailed });
   }
 
   const id = text(body.person_id, 36);
