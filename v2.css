@@ -257,8 +257,18 @@ a.team-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px -16px rgba(1
 .home-hero h1{font-size:clamp(30px,3.6vw,44px);max-width:24ch}
 .home-hero h1 em{font-style:normal;background:linear-gradient(transparent 68%,rgba(242,194,48,.55) 68%)}
 .home-hero .lede{max-width:52ch}
-.home-hero .hero-actions{justify-content:center}
+.welcome{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;width:100%;max-width:840px;margin-top:14px;text-align:left}
+.welcome-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px 30px 22px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.welcome-card h2{font-size:28px}
+.welcome-card p{color:var(--muted);font-size:17px}
+.welcome-card .btn{margin-top:auto}
+.welcome-card .small{display:flex;flex-wrap:wrap;gap:0 22px;font-size:16px}
+.welcome-card .small a{color:var(--sea);font-weight:600;padding:8px 0}
+.welcome-card.login{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.welcome-card.login p{color:var(--on-navy-muted)}
+.welcome-card.login .small a{color:var(--on-navy)}
 .login-top{display:none;margin-left:auto;font-weight:600;font-size:16px;color:var(--navy);text-decoration:none;padding:10px 4px}
+@media (max-width:640px){.welcome{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.login-top{display:block}.nav-links .login-item{display:none}}
 .paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .path{background:var(--cream);border-radius:20px;padding:30px 28px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;transition:transform .15s ease}
