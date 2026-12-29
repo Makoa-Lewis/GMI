@@ -94,6 +94,17 @@ if (window.Portal) (function (P) {
   }
   $("i-age").addEventListener("change", ageChanged);
 
+  /* Contact Requests can hand someone over, so nothing has to be typed twice. */
+  function fromRequest() {
+    var r = JSON.parse(sessionStorage.getItem("gmi-invite") || "null");
+    sessionStorage.removeItem("gmi-invite");
+    if (!r) return;
+    $("i-first").value = r.first || ""; $("i-email").value = r.email || ""; $("i-instrument").value = r.instrument || "";
+    $("g-name").value = r.guardian || ""; $("g-email").value = r.guardianEmail || "";
+    P.status($("invite-form"), "Filled in from Contact Requests. Check it, then choose an age group.", true);
+    $("i-first").scrollIntoView({ block: "center" }); $("i-age").focus({ preventScroll: true });
+  }
+
   P.onSubmit($("invite-form"), async function () {
     var r = await P.call("admin-students", {
       action: "invite", first_name: $("i-first").value, email: $("i-email").value, age_group: $("i-age").value,
@@ -109,5 +120,6 @@ if (window.Portal) (function (P) {
     if (!me || me.kind !== "staff" || !me.verified) { location.replace("./#admin"); return new Promise(function () {}); }
     P.signedIn(me.name);
     await list();
+    fromRequest();
   });
 })(window.Portal);

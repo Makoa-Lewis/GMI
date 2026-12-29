@@ -62,3 +62,5 @@ main .btn.ghost{color:var(--navy)}
 main .mini-form .btn{align-self:end}
 .lane h2{margin:0;font-size:18px}.pick{max-width:340px}
 .lane .task>.btn{justify-content:center;text-align:center}
+.requests{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:820px}.request h2{margin:0;font-size:20px}.request .words{white-space:pre-line;overflow-wrap:anywhere;color:inherit}.request a{overflow-wrap:anywhere}
+.request .buttons select{flex:1 1 180px;min-width:0;max-width:100%}

@@ -1,0 +1,31 @@
+// GMI: passes emails sent to info@globalmusicinitiative.org on to Contact Requests in the admin portal.
+// Choose "start" at the top and press Run, once. After that it checks by itself every 10 minutes.
+// It only reads. It never sends, changes or deletes an email. Keep this code private.
+const ADDRESS = "ADDRESS_HERE";
+const KEY = "KEY_HERE";
+const INFO = "info@globalmusicinitiative.org";
+
+function start() {
+  ScriptApp.getProjectTriggers().forEach((t) => ScriptApp.deleteTrigger(t));
+  check();
+  ScriptApp.newTrigger("check").timeBased().everyMinutes(10).create();
+}
+
+function check() {
+  const memory = PropertiesService.getScriptProperties();
+  const done = JSON.parse(memory.getProperty("done") || "[]");
+  // Website forms are left out, because the website already sends those.
+  const found = GmailApp.search("{to:" + INFO + " cc:" + INFO + "} newer_than:3d -from:formsubmit.co -from:globalmusicinitiative.org -from:me", 0, 100);
+  const emails = found.filter((t) => !done.includes(t.getId())).slice(0, 20).map((thread) => {
+    const first = thread.getMessages()[0];
+    const from = first.getReplyTo() || first.getFrom();
+    const address = (from.match(/<([^<>\s]+@[^<>\s]+)>/) || from.match(/([^\s<>",;]+@[^\s<>",;]+)/) || ["", ""])[1];
+    const name = (first.getFrom().match(/^\s*"?([^"<@]+?)"?\s*</) || ["", address])[1];
+    return { id: thread.getId(), name: name, email: address, subject: first.getSubject(), message: first.getPlainBody().slice(0, 5500) };
+  });
+  const answer = UrlFetchApp.fetch(ADDRESS, {
+    method: "post", contentType: "application/json", headers: { "x-gmi-key": KEY }, payload: JSON.stringify({ emails: emails }), muteHttpExceptions: true,
+  });
+  if (answer.getResponseCode() !== 200) throw new Error("The portal did not accept this. Copy a new code from Contact Requests and try again.");
+  memory.setProperty("done", JSON.stringify(emails.map((e) => e.id).concat(done).slice(0, 300)));
+}
