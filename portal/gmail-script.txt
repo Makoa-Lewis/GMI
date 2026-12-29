@@ -18,8 +18,10 @@ function check() {
   const found = GmailApp.search("{to:" + INFO + " cc:" + INFO + "} newer_than:3d -from:formsubmit.co -from:globalmusicinitiative.org -from:me", 0, 100);
   const emails = found.filter((t) => !done.includes(t.getId())).slice(0, 20).map((thread) => {
     const first = thread.getMessages()[0];
-    const who = (first.getReplyTo() || first.getFrom()).match(/^\s*"?([^"<]*)"?\s*<?([^<>\s]+@[^<>\s,]+)>?/) || ["", "", ""];
-    return { id: thread.getId(), name: who[1].trim() || who[2], email: who[2], subject: first.getSubject(), message: first.getPlainBody().slice(0, 5500) };
+    const from = first.getReplyTo() || first.getFrom();
+    const address = (from.match(/<([^<>\s]+@[^<>\s]+)>/) || from.match(/([^\s<>",;]+@[^\s<>",;]+)/) || ["", ""])[1];
+    const name = (first.getFrom().match(/^\s*"?([^"<@]+?)"?\s*</) || ["", address])[1];
+    return { id: thread.getId(), name: name, email: address, subject: first.getSubject(), message: first.getPlainBody().slice(0, 5500) };
   });
   const answer = UrlFetchApp.fetch(ADDRESS, {
     method: "post", contentType: "application/json", headers: { "x-gmi-key": KEY }, payload: JSON.stringify({ emails: emails }), muteHttpExceptions: true,
