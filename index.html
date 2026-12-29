@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css?v=202611011300">
 <link rel="stylesheet" href="ai.css?v=202611011300">
-<link rel="stylesheet" href="v2.css?v=202612290540">
+<link rel="stylesheet" href="v2.css?v=202612290550">
 </head>
 <body>
 <header class="site-header" id="top">
@@ -66,8 +66,11 @@
         <div class="welcome-card">
           <h2>New to GMI?</h2>
           <p>Tell us what you play and what you need.</p>
-          <a class="btn" href="join.html">Apply as a student</a>
-          <p class="small"><a href="chapters.html">Find a chapter or cohort</a><a href="how.html">See how it works</a></p>
+          <div class="login-pair">
+            <a class="btn" href="join.html">Apply as a student</a>
+            <a class="btn" href="chapters.html#cohorts">Apply to a cohort</a>
+          </div>
+          <p class="small"><a href="chapters.html#chapters">Find a chapter</a><a href="how.html">See how it works</a></p>
         </div>
       </div>
     </div>
@@ -220,7 +223,7 @@
   </div>
 </footer>
 
-<script src="script.js?v=202612290540"></script>
+<script src="script.js?v=202612290550"></script>
 <script>
 /* links to #mentorship open the Hulili preview */
 (function(){var d=document.getElementById("mentorship");function o(){if(location.hash==="#mentorship"){d.open=true;d.scrollIntoView()}}addEventListener("hashchange",o);o()})();

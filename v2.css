@@ -257,7 +257,7 @@ a.team-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px -16px rgba(1
 .home-hero h1{font-size:clamp(30px,3.6vw,44px);max-width:24ch}
 .home-hero h1 em{font-style:normal;background:linear-gradient(transparent 68%,rgba(242,194,48,.55) 68%)}
 .home-hero .lede{max-width:52ch}
-.welcome{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;width:100%;max-width:840px;margin-top:14px;text-align:left}
+.welcome{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;width:100%;max-width:900px;margin-top:14px;text-align:left}
 .welcome-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px 30px 22px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .welcome-card h2{font-size:28px}
 .welcome-card p{color:var(--muted);font-size:17px}
@@ -306,7 +306,8 @@ a.team-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px -16px rgba(1
 
 /* matching login buttons */
 .login-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;margin-top:auto}
-.login-pair .btn{justify-content:center;padding-inline:10px;margin:0}
+.login-pair .btn{justify-content:center;text-align:center;line-height:1.3;min-height:54px;padding-inline:10px;margin:0}
+@media (max-width:420px){.welcome-card{padding-inline:20px}.login-pair{gap:10px}.login-pair .btn{font-size:15px;padding-inline:6px}}
 
 /* expandable sidebar */
 .nav.has-side{justify-content:flex-start}
