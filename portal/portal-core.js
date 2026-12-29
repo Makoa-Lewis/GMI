@@ -60,7 +60,7 @@ window.Portal = (function () {
   function menu(me) {
     if (me.kind === "staff") { $("tag").textContent = "Admin"; $("tabs").hidden = false; return; }
     if (me.role !== "president") return;
-    $("tabs").querySelectorAll('a[href="admin.html"], a[href="chapters.html"]').forEach(function (a) { a.remove(); });
+    $("tabs").querySelectorAll('a[href="admin.html"], a[href="chapters.html"], a[href="requests.html"]').forEach(function (a) { a.remove(); });
     $("tabs").hidden = false;
   }
 

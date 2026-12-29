@@ -38,3 +38,8 @@ verify_jwt = false
 verify_jwt = false
 [functions.admin-team]
 verify_jwt = false
+
+[functions.contact-form]
+verify_jwt = false
+[functions.contact-email]
+verify_jwt = false

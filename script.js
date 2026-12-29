@@ -1,4 +1,26 @@
 (function(){
+  /* A short copy of each form also goes to Contact Requests in the admin portal. Only the answers listed
+     here are copied: financial need, phone numbers and schools of younger students stay in the email.
+     The name and email of a child who may be under 13 stay out of the portal too.
+     The email is what counts, so if this copy fails nobody is stopped. */
+  var COPIED={
+    "contact":["contact",["topic","message"]],
+    "cohort-application":["cohort",["school","year","major","roles","skills","why","availability"]],
+    "student-application":["student",["grade","instrument","experience","support","goals"]],
+    "member-interest":["member",["class_year","major","music_background","areas","hours_per_month","start","why"]],
+    "network-interest":["partner",["interest_type","organization","website","location","students_served","interests","student_needs"]]
+  };
+  function copyToPortal(form,fd){
+    var c=COPIED[form.getAttribute("name")];
+    if(!c||fd.get("_honey"))return;
+    var get=function(k){return String(fd.get(k)||"").trim()};
+    var lines=c[1].filter(get).map(function(k){var l=k.replace(/_/g," ");return l.charAt(0).toUpperCase()+l.slice(1)+": "+get(k)});
+    fetch("https://dmxeapehjtkcwfvnqyle.supabase.co/functions/v1/contact-form",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({
+      form:c[0],name:get("name")||get("guardian_name"),email:get("email"),message:lines.join("\n").slice(0,6000),
+      details:c[0]==="student"&&!/^(5|6|7)th/.test(get("grade"))?{first_name:get("student_name").split(" ")[0],student_email:get("student_email"),instrument:get("instrument"),guardian_name:get("guardian_name")}:{}
+    })}).catch(function(){});
+  }
+
   var header=document.querySelector(".site-header");
   if(header){function onScroll(){header.classList.toggle("scrolled",window.scrollY>8)}
   window.addEventListener("scroll",onScroll,{passive:true});onScroll();}
@@ -32,7 +54,7 @@
     send.disabled=true;status.className="form-status";status.textContent="Sending…";
     var cfd=new FormData(form);cfd.set("_replyto",mail);
     fetch("https://formsubmit.co/ajax/info@globalmusicinitiative.org",{method:"POST",headers:{"Accept":"application/json"},body:cfd})
-      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){if(j&&String(j.success)==="false")throw new Error(j.message);status.className="form-status ok";status.textContent="Thanks, "+name.split(" ")[0]+". Your message was sent.";form.reset()})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){if(j&&String(j.success)==="false")throw new Error(j.message);copyToPortal(form,cfd);status.className="form-status ok";status.textContent="Thanks, "+name.split(" ")[0]+". Your message was sent.";form.reset()})
       .catch(function(){status.className="form-status err";status.textContent="The message couldn't be sent from here. Email us at info@globalmusicinitiative.org instead."})
       .then(function(){send.disabled=false});
   });
@@ -56,7 +78,7 @@
       var fd=new FormData(af),roles=fd.getAll("roles");fd.delete("roles");fd.append("roles",roles.join(", "));
       fd.set("_replyto",af.elements["email"].value.trim());
       fetch("https://formsubmit.co/ajax/info@globalmusicinitiative.org",{method:"POST",headers:{"Accept":"application/json"},body:fd})
-        .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){if(j&&String(j.success)==="false")throw new Error(j.message);var n=af.elements["name"].value.trim().split(" ")[0];af.reset();ast.className="form-status ok";ast.textContent="Thank you, "+n+". Your application was received. We'll be in touch soon."})
+        .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){if(j&&String(j.success)==="false")throw new Error(j.message);copyToPortal(af,fd);var n=af.elements["name"].value.trim().split(" ")[0];af.reset();ast.className="form-status ok";ast.textContent="Thank you, "+n+". Your application was received. We'll be in touch soon."})
         .catch(function(){ast.className="form-status err";ast.textContent="Your application couldn't be sent. Please try again, or email info@globalmusicinitiative.org."})
         .then(function(){asend.disabled=false});
     });
@@ -80,7 +102,7 @@
       var fd=new FormData(mf),areas=fd.getAll("areas");fd.delete("areas");fd.append("areas",areas.join(", "));
       fd.set("_replyto",mf.elements["email"].value.trim());
       fetch("https://formsubmit.co/ajax/info@globalmusicinitiative.org",{method:"POST",headers:{"Accept":"application/json"},body:fd})
-        .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){if(j&&String(j.success)==="false")throw new Error(j.message);var n=mf.elements["name"].value.trim().split(" ")[0];mf.reset();mst.className="form-status ok";mst.textContent="Thank you, "+n+". You're on the list, and we'll reach out before the program begins."})
+        .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){if(j&&String(j.success)==="false")throw new Error(j.message);copyToPortal(mf,fd);var n=mf.elements["name"].value.trim().split(" ")[0];mf.reset();mst.className="form-status ok";mst.textContent="Thank you, "+n+". You're on the list, and we'll reach out before the program begins."})
         .catch(function(){mst.className="form-status err";mst.textContent="Your form couldn't be sent. Please try again, or email info@globalmusicinitiative.org."})
         .then(function(){msend.disabled=false});
     });
@@ -108,7 +130,7 @@
       });
       var em=gf.elements["email"];if(em)fd.set("_replyto",em.value.trim());
       fetch("https://formsubmit.co/ajax/info@globalmusicinitiative.org",{method:"POST",headers:{"Accept":"application/json"},body:fd})
-        .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){if(j&&String(j.success)==="false")throw new Error(j.message);gf.reset();st.className="form-status ok";st.textContent=gf.dataset.success||"Thank you. Your form was sent."})
+        .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){if(j&&String(j.success)==="false")throw new Error(j.message);copyToPortal(gf,fd);gf.reset();st.className="form-status ok";st.textContent=gf.dataset.success||"Thank you. Your form was sent."})
         .catch(function(){st.className="form-status err";st.textContent="Your form couldn't be sent. Please try again, or email info@globalmusicinitiative.org."})
         .then(function(){sb.disabled=false});
     });
