@@ -62,9 +62,9 @@
     });
   }
 
-  var mf=document.getElementById("mentor-interest-form");
+  var mf=document.getElementById("member-interest-form");
   if(mf){
-    var mst=document.getElementById("mentor-status"),msend=document.getElementById("mt-send");
+    var mst=document.getElementById("member-status"),msend=document.getElementById("mt-send");
     mf.addEventListener("input",function(e){var f=e.target.closest(".field");if(f)f.classList.remove("invalid");mst.textContent="";mst.className="form-status"});
     mf.addEventListener("submit",function(e){
       e.preventDefault();
@@ -137,8 +137,8 @@
   if(!nav||!window.HTMLDialogElement)return;
   var groups=[
     ["About GMI",[["Home","index.html"],["How it works","how.html"],["Founder","makoa.html"],["Team","team.html"]]],
-    ["Our work",[["Nepal Project","nepal.html"],["Chapters and cohorts","chapters.html"],["Hubs and partners","network.html"],["Try the Hulili preview","index.html#mentorship"]]],
-    ["Get involved",[["Apply as a student","join.html"],["Become a mentor","mentor.html"],["2027 Nepal cohort","apply.html"],["Sponsors and investors","partners.html"],["Contact","index.html#contact"]]],
+    ["Our work",[["Nepal Project","nepal.html"],["Chapters and cohorts","chapters.html"],["Hubs and partners","network.html"],["Try the Hulili preview","index.html#roadmap"]]],
+    ["Get involved",[["Apply as a student","join.html"],["Become a member","member.html"],["2027 Nepal cohort","apply.html"],["Sponsors and investors","partners.html"],["Contact","index.html#contact"]]],
     ["Log in",[["Student log in","portal/"],["Admin log in","portal/#admin"]]]
   ];
   var here=location.pathname.split("/").pop()||"index.html";

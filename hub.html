@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css?v=202611011300">
-<link rel="stylesheet" href="ai.css?v=202611011300">
+<link rel="stylesheet" href="ai.css?v=202612290620">
 <link rel="stylesheet" href="v2.css?v=202611011300">
 </head>
 <body>
@@ -54,7 +54,7 @@
       <div class="stat-tiles">
         <div><span>Participants this year</span><strong>14</strong></div>
         <div><span>Sessions held</span><strong>11</strong></div>
-        <div><span>Mentors cleared</span><strong>4 of 5</strong></div>
+        <div><span>Members cleared</span><strong>4 of 5</strong></div>
         <div><span>Next hub call</span><strong>Jan 8</strong></div>
       </div>
       <div class="prow" style="margin-top:20px">
@@ -62,14 +62,14 @@
           <h2>Our programs</h2>
           <ul class="list">
             <li><div><div class="t">Group drumming circle</div><div class="s">Tuesdays 4 to 5 PM · Community center room B</div></div><span class="pill g">Weekly</span></li>
-            <li><div><div class="t">Student mentoring</div><div class="s">Online check-ins, twice a month</div></div><span class="pill g">Running</span></li>
+            <li><div><div class="t">Student practice group</div><div class="s">Twice a month</div></div><span class="pill g">Running</span></li>
             <li><div><div class="t">Spring sharing concert</div><div class="s">End of term · families and neighbors invited</div></div><span class="pill y">Planning</span></li>
           </ul>
         </div>
         <div class="pcard">
           <h2>To do</h2>
           <ul class="list">
-            <li><div><div class="t">Finish background check for one mentor</div><div class="s">No one works with minors until it's done</div></div><span class="pill y">Open</span></li>
+            <li><div><div class="t">Finish background check for one member</div><div class="s">No one works with minors until it's done</div></div><span class="pill y">Open</span></li>
             <li><div><div class="t">Collect 2 parent permission forms</div><div class="s">Including photo and video permission</div></div><span class="pill y">Open</span></li>
             <li><div><div class="t">Yearly report due</div><div class="s">Each spring</div></div><span class="pill n">Later</span></li>
           </ul>
@@ -83,26 +83,26 @@
         <h2>Today · Group drumming circle</h2>
         <form id="sign-form" class="ai-form" style="flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-bottom:8px">
           <div class="field" style="flex:2 1 220px"><label for="sign-name">Name</label><input id="sign-name" autocomplete="off"></div>
-          <div class="field" style="flex:1 1 160px"><label for="sign-role">Role</label><select id="sign-role"><option>Participant</option><option>Mentor</option><option>Volunteer</option></select></div>
+          <div class="field" style="flex:1 1 160px"><label for="sign-role">Role</label><select id="sign-role"><option>Participant</option><option>Member</option><option>Volunteer</option></select></div>
           <button class="btn sm" type="submit">Sign in</button>
         </form>
         <ul class="list" id="sign-list">
           <li><div><div class="t">Sample participant A</div><div class="s">Session 6 this year</div></div><span class="pill g">Participant</span></li>
           <li><div><div class="t">Sample participant B</div><div class="s">Session 3 this year · counts after 1 more</div></div><span class="pill y">Participant</span></li>
-          <li><div><div class="t">Sample mentor A</div><div class="s">Cleared and trained</div></div><span class="pill n">Mentor</span></li>
+          <li><div><div class="t">Sample member A</div><div class="s">Cleared and trained</div></div><span class="pill n">Member</span></li>
         </ul>
       </div>
     </section>
 
     <section id="p-people" role="tabpanel" aria-labelledby="t-people" hidden>
-      <div style="margin-bottom:20px"><h1>People</h1><p class="sub">Your core team, mentors and participants. Mentors aren't matched until screening and training are complete.</p></div>
+      <div style="margin-bottom:20px"><h1>People</h1><p class="sub">Your core team, members and participants. Adult members don't work with anyone under 18 until screening and training are complete.</p></div>
       <div class="table-box">
         <table>
           <thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Background check</th><th scope="col">Training</th><th scope="col">Parent permission</th></tr></thead>
           <tbody>
             <tr><td><strong>Sample leader</strong></td><td>Hub leader</td><td><span class="pill g">Cleared</span></td><td><span class="pill g">Complete</span></td><td>Not needed</td></tr>
-            <tr><td><strong>Sample mentor A</strong></td><td>Mentor</td><td><span class="pill g">Cleared</span></td><td><span class="pill g">Complete</span></td><td>Not needed</td></tr>
-            <tr><td><strong>Sample mentor B</strong></td><td>Mentor</td><td><span class="pill y">In progress</span></td><td><span class="pill n">Not started</span></td><td>Not needed</td></tr>
+            <tr><td><strong>Sample member A</strong></td><td>Member</td><td><span class="pill g">Cleared</span></td><td><span class="pill g">Complete</span></td><td>Not needed</td></tr>
+            <tr><td><strong>Sample member B</strong></td><td>Member</td><td><span class="pill y">In progress</span></td><td><span class="pill n">Not started</span></td><td>Not needed</td></tr>
             <tr><td><strong>Sample participant A</strong></td><td>Participant, age 13</td><td>Not needed</td><td>Not needed</td><td><span class="pill g">On file</span></td></tr>
             <tr><td><strong>Sample participant B</strong></td><td>Participant, age 11</td><td>Not needed</td><td>Not needed</td><td><span class="pill y">Pending</span></td></tr>
           </tbody>
@@ -137,7 +137,7 @@
         <ul class="list">
           <li><div><div class="t">Programs run</div><div class="s">Filled in from your programs</div></div><strong>3</strong></li>
           <li><div><div class="t">Participants (4+ sessions)</div><div class="s">Counted from the sign-in sheet</div></div><strong>14</strong></li>
-          <li><div><div class="t">Mentors and volunteers</div><div class="s">From People</div></div><strong>6</strong></li>
+          <li><div><div class="t">Members and volunteers</div><div class="s">From People</div></div><strong>6</strong></li>
           <li><div><div class="t">Concert audience</div><div class="s">Counted separately</div></div><strong>60</strong></li>
           <li><div><div class="t">Money raised and spent</div><div class="s">Keep every receipt</div></div><span class="pill y">To fill in</span></li>
           <li><div><div class="t">One story and one lesson learned</div><div class="s">A few sentences each</div></div><span class="pill y">To fill in</span></li>
@@ -194,9 +194,9 @@
     </section>
   </div>
 </main>
-<script src="portal.js?v=202611011300" defer></script>
+<script src="portal.js?v=202612290620" defer></script>
 
 <script src="script.js?v=202611011300"></script>
-<script src="ai.js?v=202612290410" defer></script>
+<script src="ai.js?v=202612290620" defer></script>
 </body>
 </html>

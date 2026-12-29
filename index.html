@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Global Music Initiative · A system that fosters connectedness and radical love through music and equitable, accessible music education</title>
-<meta name="description" content="GMI pairs professional masterclasses and Hulili, an AI music coach in development, with real mentors who help students in rural and low-income communities find their next step in music.">
+<meta name="description" content="GMI is building a global community where people learn, teach and share music. Students join as members, and Hulili, an AI music coach, is in development.">
 <meta property="og:title" content="Global Music Initiative · A system that fosters connectedness and radical love through music and equitable, accessible music education">
-<meta property="og:description" content="GMI pairs professional masterclasses and Hulili, an AI music coach in development, with real mentors who help students in rural and low-income communities find their next step in music.">
+<meta property="og:description" content="GMI is building a global community where people learn, teach and share music. Students join as members, and Hulili, an AI music coach, is in development.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://globalmusicinitiative.org/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -23,8 +23,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css?v=202611011300">
-<link rel="stylesheet" href="ai.css?v=202611011300">
-<link rel="stylesheet" href="v2.css?v=202612290600">
+<link rel="stylesheet" href="ai.css?v=202612290620">
+<link rel="stylesheet" href="v2.css?v=202612290620">
 </head>
 <body>
 <header class="site-header" id="top">
@@ -83,7 +83,7 @@
         <article class="ex sea">
           <div class="ex-pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></svg></div>
           <h3>How it works</h3>
-          <p>See how masterclasses, Hulili and real mentors fit together, and what's ready so far.</p>
+          <p>See how masterclasses, Hulili and student members fit together, and what's ready so far.</p>
           <a class="btn" href="how.html">See how it works</a>
         </article>
         <article class="ex land">
@@ -102,7 +102,7 @@
           <div class="ex-pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6M8 6v12M12 9.500v5M16 6v12M20 9v6"/></svg></div>
           <h3>Hulili, our AI music coach</h3>
           <p>A place to ask music questions any time. It's in development, so the preview uses sample answers.</p>
-          <a class="btn" href="#mentorship">Try the preview</a>
+          <a class="btn" href="#roadmap">Try the preview</a>
         </article>
         <article class="ex sea">
           <div class="ex-pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
@@ -117,20 +117,20 @@
           <a class="btn" href="team.html">Meet the team</a>
         </article>
       </div>
-      <details class="try" id="mentorship">
+      <details class="try" id="roadmap">
         <summary>Try the Hulili preview</summary>
         <p class="ai-note">Hulili is a Hawaiian word for a bridge or ladder across a gully. This preview uses sample answers while the real coach is in development.</p>
-      <div class="ai-card" id="mentor-advisor">
+      <div class="ai-card" id="roadmap-advisor">
         <div class="ai-card-head">
           <span class="ai-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F2C230" stroke-width="2.4" stroke-linecap="round"><path d="M5 9v6M9.5 5v14M14.5 7v10M19 10v4"/></svg></span>
           <div>
-            <h3>AI Mentorship &amp; Portfolio Advisor</h3>
+            <h3>Music roadmap preview</h3>
             <p>Powered by Hulili · preview</p>
           </div>
         </div>
         <div class="ai-card-body">
-          <form class="ai-form" id="mentor-form" aria-describedby="mentor-form-hint">
-            <p class="ai-note" id="mentor-form-hint">Choose a few details. Nothing you enter is saved.</p>
+          <form class="ai-form" id="roadmap-form" aria-describedby="roadmap-form-hint">
+            <p class="ai-note" id="roadmap-form-hint">Choose a few details. Nothing you enter is saved.</p>
             <div class="form-row">
               <div class="field"><label for="m-category">Your field</label>
                 <select id="m-category" name="category">
@@ -153,9 +153,9 @@
             <div class="field"><label for="m-notes">Anything else? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
               <input id="m-notes" name="notes" maxlength="500" placeholder="Your instrument, school or a goal in your own words">
             </div>
-            <button class="btn" type="submit" style="align-self:flex-start">Generate Custom Mentorship Roadmap</button>
+            <button class="btn" type="submit" style="align-self:flex-start">Make my roadmap</button>
           </form>
-          <div id="mentor-output" aria-live="polite" aria-busy="false"></div>
+          <div id="roadmap-output" aria-live="polite" aria-busy="false"></div>
         </div>
       </div>
       </details>
@@ -185,9 +185,9 @@
           <a class="btn ghost" href="join.html">Apply as a student</a>
         </article>
         <article class="path" style="--c:var(--sun)">
-          <h3>I want to mentor</h3>
-          <p>You're a Vanderbilt student, in any major, who can cheer a young musician on.</p>
-          <a class="btn ghost" href="mentor.html">Become a mentor</a>
+          <h3>I want to join the team</h3>
+          <p>You're a Vanderbilt student, in any major, who wants to help run GMI.</p>
+          <a class="btn ghost" href="member.html">Become a member</a>
         </article>
         <article class="path" style="--c:var(--sea)">
           <h3>I want to support</h3>
@@ -218,7 +218,7 @@
           <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
         </div>
         <div class="field"><label for="f-topic">I'm interested in</label>
-          <select id="f-topic" name="topic"><option>General question</option><option>Working with Makoa</option><option>Joining GMI</option><option>Becoming a mentor</option><option>Partnering</option><option>Sponsoring or investing</option><option>Sharing a masterclass</option><option>Joining the board</option><option>The Nepal project</option><option>Supporting GMI</option></select>
+          <select id="f-topic" name="topic"><option>General question</option><option>Working with Makoa</option><option>Joining GMI</option><option>Becoming a member</option><option>Partnering</option><option>Sponsoring or investing</option><option>Sharing a masterclass</option><option>Joining the board</option><option>The Nepal project</option><option>Supporting GMI</option></select>
         </div>
         <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
         <button class="btn" type="submit" id="f-send" style="align-self:flex-start">Send message</button>
@@ -244,7 +244,7 @@
         <li><a href="network.html">Hubs and partners</a></li>
         <li><a href="partners.html">Sponsors and investors</a></li>
         <li><a href="join.html">Apply as a student</a></li>
-        <li><a href="mentor.html">Become a mentor</a></li>
+        <li><a href="member.html">Become a member</a></li>
         <li><a href="apply.html">2027 Nepal cohort</a></li>
         <li><a href="login.html">Log in</a></li>
         <li><a href="privacy.html">Privacy</a></li>
@@ -255,11 +255,11 @@
   </div>
 </footer>
 
-<script src="script.js?v=202612290600"></script>
+<script src="script.js?v=202612290620"></script>
 <script>
-/* links to #mentorship open the Hulili preview */
-(function(){var d=document.getElementById("mentorship");function o(){if(location.hash==="#mentorship"){d.open=true;d.scrollIntoView()}}addEventListener("hashchange",o);o()})();
+/* links to #roadmap open the Hulili preview, every time they're used */
+(function(){var d=document.getElementById("roadmap");function o(){d.open=true;d.scrollIntoView()}if(location.hash==="#roadmap")o();document.addEventListener("click",function(e){var a=e.target.closest("a[href$='#roadmap']");if(a){e.preventDefault();o()}})})();
 </script>
-<script src="ai.js?v=202612290410" defer></script>
+<script src="ai.js?v=202612290620" defer></script>
 </body>
 </html>

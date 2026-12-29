@@ -29,13 +29,7 @@
 @keyframes aiFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ai-loader .bars b,.ai-fade,.ai-drawer,.ai-fab{animation:none!important;transition:none!important}}
 
-/* ---------- 1. Mentorship advisor ---------- */
-.mentor-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
-.mentor-copy{display:flex;flex-direction:column;gap:18px}
-.mentor-copy p{color:var(--muted);max-width:52ch}
-.mentor-points{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
-.mentor-points li{display:flex;gap:12px;align-items:flex-start;font-size:17px}
-.mentor-points li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;border-radius:50%;background:var(--c,var(--sea))}
+/* ---------- 1. Roadmap preview ---------- */
 .ai-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--ai-radius);box-shadow:var(--ai-shadow);overflow:hidden}
 .ai-card-head{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
 .ai-avatar{flex:none;width:40px;height:40px;border-radius:50%;background:var(--navy);display:grid;place-items:center}
@@ -55,11 +49,6 @@
 .roadmap-steps strong{display:block;font-size:17px}
 .roadmap-steps span{display:block;font-size:15px;color:var(--muted);line-height:1.5}
 .ai-subhead{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0}
-.mentor-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.mentor-chip{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px}
-.mentor-chip .avatar{width:42px;height:42px;font-size:15px;flex:none}
-.mentor-chip strong{display:block;font-size:16px;line-height:1.3}
-.mentor-chip span{display:block;font-size:14px;color:var(--muted);line-height:1.35}
 .resource-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .resource-list a{display:flex;justify-content:space-between;gap:12px;text-decoration:none;font-weight:600;color:var(--sea);padding:10px 14px;border-radius:12px;background:rgba(14,107,168,.07)}
 .resource-list a:hover{background:rgba(14,107,168,.13)}
@@ -133,8 +122,7 @@ section.ai-drawer{padding:0}
 
 /* responsive */
 @media (max-width:900px){
-  .mentor-grid{grid-template-columns:1fr;gap:32px}
-}
+  }
 @media (max-width:560px){
   .ai-form .form-row{grid-template-columns:1fr}
   form.archive-search{flex-direction:column;align-items:stretch}

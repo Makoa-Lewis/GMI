@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css?v=202611011300">
-<link rel="stylesheet" href="ai.css?v=202611011300">
+<link rel="stylesheet" href="ai.css?v=202612290620">
 <link rel="stylesheet" href="v2.css?v=202611011300">
 </head>
 <body>
@@ -43,19 +43,19 @@
     <button type="button" role="tab" id="t-hubs" aria-controls="p-hubs" aria-selected="false">Hubs and partners</button>
     <button type="button" role="tab" id="t-apps" aria-controls="p-apps" aria-selected="false">Applications</button>
     <button type="button" role="tab" id="t-students" aria-controls="p-students" aria-selected="false">Students</button>
-    <button type="button" role="tab" id="t-mentors" aria-controls="p-mentors" aria-selected="false">Mentors</button>
+    <button type="button" role="tab" id="t-members" aria-controls="p-members" aria-selected="false">Members</button>
     <button type="button" role="tab" id="t-lib" aria-controls="p-lib" aria-selected="false">Masterclasses</button>
     <button type="button" role="tab" id="t-review" aria-controls="p-review" aria-selected="false">Hulili review</button>
   </nav>
 
   <div class="portal-main">
     <section id="p-over" role="tabpanel" aria-labelledby="t-over">
-      <div style="margin-bottom:20px"><h1>Overview</h1><p class="sub">How hubs, students, mentors and Hulili are doing this week.</p></div>
+      <div style="margin-bottom:20px"><h1>Overview</h1><p class="sub">How hubs, students, members and Hulili are doing this week.</p></div>
       <div class="stat-tiles">
         <div><span>Hubs</span><strong>3</strong></div>
         <div><span>Partners</span><strong>2</strong></div>
         <div><span>Active students</span><strong>18</strong></div>
-        <div><span>Active mentors</span><strong>7</strong></div>
+        <div><span>Active adult members</span><strong>7</strong></div>
         <div><span>New applications</span><strong>5</strong></div>
         <div><span>Waiting for review</span><strong>3</strong></div>
       </div>
@@ -63,9 +63,9 @@
         <div class="pcard">
           <h2>Students who may need a check-in</h2>
           <ul class="list">
-            <li><div><div class="t">Sam</div><div class="s">No practice logged in 9 days</div></div><button class="btn ghost sm" type="button">Message mentor</button></li>
-            <li><div><div class="t">Ava</div><div class="s">Mentioned wrist pain to Hulili</div></div><button class="btn ghost sm" type="button">Message mentor</button></li>
-            <li><div><div class="t">Leo</div><div class="s">Hasn't been matched with a mentor</div></div><button class="btn ghost sm" type="button">Match now</button></li>
+            <li><div><div class="t">Sam</div><div class="s">No practice logged in 9 days</div></div><button class="btn ghost sm" type="button">Message chapter leader</button></li>
+            <li><div><div class="t">Ava</div><div class="s">Mentioned wrist pain to Hulili</div></div><button class="btn ghost sm" type="button">Message chapter leader</button></li>
+            <li><div><div class="t">Leo</div><div class="s">Hasn't joined a chapter yet</div></div><button class="btn ghost sm" type="button">Place now</button></li>
           </ul>
         </div>
         <div class="pcard">
@@ -129,29 +129,29 @@
     </section>
 
     <section id="p-students" role="tabpanel" aria-labelledby="t-students" hidden>
-      <div style="margin-bottom:20px"><h1>Students</h1><p class="sub">Every student, their mentor and how they're doing.</p></div>
+      <div style="margin-bottom:20px"><h1>Students</h1><p class="sub">Every student, their chapter and how they're doing.</p></div>
       <div class="table-box">
         <table>
-          <thead><tr><th scope="col">Student</th><th scope="col">Instrument</th><th scope="col">Mentor</th><th scope="col">Practice this week</th><th scope="col">Guardian permission</th></tr></thead>
+          <thead><tr><th scope="col">Student</th><th scope="col">Instrument</th><th scope="col">Chapter</th><th scope="col">Practice this week</th><th scope="col">Guardian permission</th></tr></thead>
           <tbody>
-            <tr><td><strong>Jordan</strong></td><td>Snare drum</td><td>Sample mentor A</td><td>115 min</td><td><span class="pill g">On file</span></td></tr>
-            <tr><td><strong>Ava</strong></td><td>Violin</td><td>Sample mentor B</td><td>90 min</td><td><span class="pill g">On file</span></td></tr>
-            <tr><td><strong>Sam</strong></td><td>Clarinet</td><td>Sample mentor A</td><td>0 min</td><td><span class="pill g">On file</span></td></tr>
+            <tr><td><strong>Jordan</strong></td><td>Snare drum</td><td>Vanderbilt</td><td>115 min</td><td><span class="pill g">On file</span></td></tr>
+            <tr><td><strong>Ava</strong></td><td>Violin</td><td>Vanderbilt</td><td>90 min</td><td><span class="pill g">On file</span></td></tr>
+            <tr><td><strong>Sam</strong></td><td>Clarinet</td><td>Vanderbilt</td><td>0 min</td><td><span class="pill g">On file</span></td></tr>
             <tr><td><strong>Leo</strong></td><td>Trumpet</td><td>Not matched</td><td>45 min</td><td><span class="pill y">Pending</span></td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section id="p-mentors" role="tabpanel" aria-labelledby="t-mentors" hidden>
-      <div style="margin-bottom:20px"><h1>Mentors</h1><p class="sub">Volunteer mentors from GMI chapters. No one is matched until their background check and training are complete.</p></div>
+    <section id="p-members" role="tabpanel" aria-labelledby="t-members" hidden>
+      <div style="margin-bottom:20px"><h1>Members</h1><p class="sub">Adult members of GMI chapters. No one works with students under 18 until their background check and training are complete.</p></div>
       <div class="table-box">
         <table>
-          <thead><tr><th scope="col">Mentor</th><th scope="col">Chapter</th><th scope="col">Students</th><th scope="col">Background check</th><th scope="col">Training</th></tr></thead>
+          <thead><tr><th scope="col">Member</th><th scope="col">Chapter</th><th scope="col">Students</th><th scope="col">Background check</th><th scope="col">Training</th></tr></thead>
           <tbody>
-            <tr><td><strong>Sample mentor A</strong></td><td>Vanderbilt</td><td>2 of 3</td><td><span class="pill g">Cleared</span></td><td><span class="pill g">Complete</span></td></tr>
-            <tr><td><strong>Sample mentor B</strong></td><td>Vanderbilt</td><td>1 of 2</td><td><span class="pill g">Cleared</span></td><td><span class="pill g">Complete</span></td></tr>
-            <tr><td><strong>Sample mentor C</strong></td><td>Vanderbilt</td><td>0 of 3</td><td><span class="pill y">In progress</span></td><td><span class="pill n">Not started</span></td></tr>
+            <tr><td><strong>Sample member A</strong></td><td>Vanderbilt</td><td>2 of 3</td><td><span class="pill g">Cleared</span></td><td><span class="pill g">Complete</span></td></tr>
+            <tr><td><strong>Sample member B</strong></td><td>Vanderbilt</td><td>1 of 2</td><td><span class="pill g">Cleared</span></td><td><span class="pill g">Complete</span></td></tr>
+            <tr><td><strong>Sample member C</strong></td><td>Vanderbilt</td><td>0 of 3</td><td><span class="pill y">In progress</span></td><td><span class="pill n">Not started</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -170,28 +170,28 @@
     </section>
 
     <section id="p-review" role="tabpanel" aria-labelledby="t-review" hidden>
-      <div style="margin-bottom:20px"><h1>Hulili review</h1><p class="sub">Hulili flags conversations a person should see. Staff can mark them reviewed or pass them to the student's mentor.</p></div>
+      <div style="margin-bottom:20px"><h1>Hulili review</h1><p class="sub">Hulili flags conversations a person should see. Staff can mark them reviewed or pass them to the student's chapter leader.</p></div>
       <div class="pcard review" data-review>
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><strong>Jordan</strong><span class="pill y">Asked for a person</span></div>
         <blockquote>Can I talk to a real teacher about my audition piece?</blockquote>
-        <div class="acts"><button class="btn sm" type="button" data-done>Mark reviewed</button><button class="btn ghost sm" type="button">Send to mentor</button></div>
+        <div class="acts"><button class="btn sm" type="button" data-done>Mark reviewed</button><button class="btn ghost sm" type="button">Send to chapter leader</button></div>
       </div>
       <div class="pcard review" data-review>
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><strong>Ava</strong><span class="pill r">Possible pain or injury</span></div>
         <blockquote>My wrist hurts after I practice for a long time. Is that normal?</blockquote>
-        <div class="acts"><button class="btn sm" type="button" data-done>Mark reviewed</button><button class="btn ghost sm" type="button">Send to mentor</button></div>
+        <div class="acts"><button class="btn sm" type="button" data-done>Mark reviewed</button><button class="btn ghost sm" type="button">Send to chapter leader</button></div>
       </div>
       <div class="pcard review" data-review>
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><strong>Sam</strong><span class="pill n">Low confidence answer</span></div>
         <blockquote>What's the fingering for a high B flat on clarinet?</blockquote>
-        <div class="acts"><button class="btn sm" type="button" data-done>Mark reviewed</button><button class="btn ghost sm" type="button">Send to mentor</button></div>
+        <div class="acts"><button class="btn sm" type="button" data-done>Mark reviewed</button><button class="btn ghost sm" type="button">Send to chapter leader</button></div>
       </div>
     </section>
   </div>
 </main>
-<script src="portal.js?v=202611011300" defer></script>
+<script src="portal.js?v=202612290620" defer></script>
 
 <script src="script.js?v=202611011300"></script>
-<script src="ai.js?v=202612290410" defer></script>
+<script src="ai.js?v=202612290620" defer></script>
 </body>
 </html>
