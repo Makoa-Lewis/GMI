@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://*.supabase.co; form-action 'self'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>New members · GMI</title>
+<meta name="theme-color" content="#0B3C5D">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/ai.css">
+<link rel="stylesheet" href="/v2.css">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body>
+<header class="portal-bar">
+  <div class="wrap">
+    <a class="brand" href="/index.html" aria-label="Global Music Initiative home"><svg viewBox="-2 -2 176 106" aria-hidden="true" focusable="false"><g fill="none" stroke-width="9" stroke-linecap="round"><path d="M7.82 28.36V73.64" stroke="#5FB062"/><path d="M23.45 12.58V89.42" stroke="#5FB062"/><path d="M39.09 5.91V96.09" stroke="#5FB062"/><path d="M54.73 4.64V97.36" stroke="#5FB062"/><path d="M70.36 8.32V93.68" stroke="#F2C230"/><path d="M86.00 18.41V83.59" stroke="#F2C230"/><path d="M101.64 8.32V93.68" stroke="#F2C230"/><path d="M117.27 4.64V97.36" stroke="#4FA3DB"/><path d="M132.91 5.91V96.09" stroke="#4FA3DB"/><path d="M148.55 12.58V89.42" stroke="#4FA3DB"/><path d="M164.18 28.36V73.64" stroke="#4FA3DB"/></g></svg><span>GMI</span></a>
+    <span class="portal-tag" id="tag">Chapter</span>
+    <div class="who" id="who" hidden><span id="who-name"></span><button class="linkish" id="log-out" type="button">Log out</button></div>
+  </div>
+  <div class="wrap tabs" id="tabs" hidden><nav aria-label="Admin pages"><a href="admin.html">Students</a><a href="tasks.html">My GMI</a><a href="chapters.html">Chapters</a><a href="members.html" aria-current="page">New members</a></nav></div>
+</header>
+<main class="wrap portal-page">
+<noscript><p>The portal needs JavaScript turned on.</p></noscript>
+<p class="notice-box" id="closed" hidden><strong>Logins aren't open yet.</strong> Please check back soon, or write to <a href="mailto:info@globalmusicinitiative.org">info@globalmusicinitiative.org</a>.</p>
+<div id="app" hidden>
+  <div class="page-top"><div><h1>New members</h1><p class="sub" id="about"></p></div><div class="buttons"><button class="btn" id="add" type="button">Add a person</button><button class="btn ghost" id="paste" type="button">Paste a list</button></div></div>
+  <div class="field pick" id="pick" hidden><label for="chapter">Chapter</label><select id="chapter"></select></div>
+  <p class="form-status" id="page-status" role="status"></p>
+  <div id="board" class="lanes"></div>
+</div>
+<dialog id="one-box" aria-labelledby="one-title">
+  <form id="one-form">
+    <h2 id="one-title"></h2>
+    <div class="form-row">
+      <div class="field"><label for="m-first">First name</label><input id="m-first" required maxlength="60" autocomplete="off"></div>
+      <div class="field"><label for="m-last">Last name <span class="opt">(optional)</span></label><input id="m-last" maxlength="60" autocomplete="off"></div>
+    </div>
+    <div class="field"><label for="m-email">Email <span class="opt">(needed before you report them)</span></label><input id="m-email" type="email" maxlength="254" autocomplete="off"></div>
+    <label class="tick"><input type="checkbox" id="m-adult"><span>This person is 18 or older. Anyone younger can join GMI with a student account instead.</span></label>
+    <div class="buttons"><button class="btn" type="submit">Save</button><button class="btn ghost" data-close type="button">Cancel</button></div>
+    <p class="form-status" role="status"></p>
+  </form>
+</dialog>
+<dialog id="list-box" aria-labelledby="list-title">
+  <form id="list-form">
+    <h2 id="list-title">Paste a list</h2>
+    <div class="field"><label for="l-text">One person on each line: first name, last name, email</label><textarea id="l-text" rows="8" required placeholder="Ana, Lopez, ana@example.com"></textarea></div>
+    <p class="hint">You can copy rows straight from Excel or Google Sheets. Up to 100 people at a time.</p>
+    <label class="tick"><input type="checkbox" id="l-adult"><span>Everyone on this list is 18 or older.</span></label>
+    <div class="buttons"><button class="btn" type="submit">Add them</button><button class="btn ghost" data-close type="button">Cancel</button></div>
+    <p class="form-status" role="status"></p>
+  </form>
+</dialog>
+</main>
+<div class="portal-foot wrap"><a href="/privacy.html">Privacy</a><a href="mailto:info@globalmusicinitiative.org">info@globalmusicinitiative.org</a></div>
+<script src="config.js"></script>
+<script src="vendor/supabase-2.121.0.js"></script>
+<script src="portal-core.js"></script>
+<script src="members.js"></script>
+</body>
+</html>

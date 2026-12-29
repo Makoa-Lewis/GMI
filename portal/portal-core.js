@@ -56,6 +56,14 @@ window.Portal = (function () {
     });
   }
 
+  /* The menu. A chapter's President sees only My GMI and New members, and other chapter accounts need no menu. */
+  function menu(me) {
+    if (me.kind === "staff") { $("tag").textContent = "Admin"; $("tabs").hidden = false; return; }
+    if (me.role !== "president") return;
+    $("tabs").querySelectorAll('a[href="admin.html"], a[href="chapters.html"]').forEach(function (a) { a.remove(); });
+    $("tabs").hidden = false;
+  }
+
   /* Shows the page's content, or a plain message if the first load failed. */
   function start(work) {
     work().then(function () { $("app").hidden = false; }, function () {
@@ -65,6 +73,6 @@ window.Portal = (function () {
     });
   }
 
-  return { $: $, db: db, status: status, onSubmit: onSubmit, account: account, call: call, signedIn: signedIn, start: start,
+  return { $: $, db: db, status: status, onSubmit: onSubmit, account: account, call: call, signedIn: signedIn, menu: menu, start: start,
            digits: function (v) { return v.replace(/\D/g, ""); } };
 })();

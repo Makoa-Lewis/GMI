@@ -163,7 +163,7 @@ if (window.Portal) (function (P) {
     var admin = me && me.kind === "staff";
     if (!me || (admin ? !me.verified : me.kind !== "chapter")) { location.replace(admin ? "./#admin" : "./#chapter"); return new Promise(function () {}); }
     P.signedIn(me.name);
-    if (admin) { $("tag").textContent = "Admin"; $("tabs").hidden = false; }
+    P.menu(me);
     await load();
     $("no-seat").hidden = !!board;
   });

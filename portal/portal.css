@@ -60,3 +60,5 @@ main .group,main .group+.group{border:0}
 main .btn.ghost{color:var(--navy)}
 .task .pill{align-self:flex-start}.task select,.member-row select{font-family:inherit;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:10px}
 main .mini-form .btn{align-self:end}
+.lane h2{margin:0;font-size:18px}.pick{max-width:340px}
+.lane .task>.btn{justify-content:center;text-align:center}
